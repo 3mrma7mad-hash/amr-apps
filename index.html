@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيقاتي — تحميل مباشر</title>
+<meta name="description" content="تطبيقات أندرويد من صنع عمرو. لينك تحميل ثابت لكل تطبيق، بدون إعلانات وبدون تتبع.">
+<meta name="theme-color" content="#f7f5f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1b1f'/%3E%3Cpath d='M32 16v26m0 0l-9-9m9 9l9-9M18 50h28' stroke='%23f7f5f1' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#f7f5f1; --card:#ffffff; --ink:#191919; --ink-soft:#5f5f66;
+    --line:#e7e3db; --shadow:0 1px 2px rgba(20,18,14,.05), 0 8px 24px -12px rgba(20,18,14,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#111113; --card:#191a1d; --ink:#f2f0ec; --ink-soft:#a1a0a8;
+           --line:#2a2b2f; --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px -14px rgba(0,0,0,.7); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; padding:28px 18px 44px; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;
+    line-height:1.65; font-size:16px;
+  }
+  .wrap{max-width:560px; margin:0 auto}
+  header{margin-bottom:26px}
+  .kicker{font-size:13px; letter-spacing:.02em; color:var(--ink-soft); margin:0 0 6px}
+  h1{font-size:30px; line-height:1.2; margin:0 0 8px; letter-spacing:-.01em}
+  header p{margin:0; color:var(--ink-soft); font-size:15.5px; max-width:34ch}
+
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:20px;
+    padding:18px 18px 16px; margin:0 0 16px; box-shadow:var(--shadow);
+    position:relative; overflow:hidden;
+  }
+  .card::before{
+    content:""; position:absolute; inset-block-start:0; inset-inline-start:0;
+    width:100%; height:3px; background:var(--accent); opacity:.85;
+  }
+  .head{display:flex; gap:14px; align-items:flex-start}
+  .icon{
+    flex:0 0 auto; width:52px; height:52px; border-radius:15px;
+    display:grid; place-items:center; font-size:23px; font-weight:700;
+    color:#fff; background:var(--accent); box-shadow:0 6px 16px -8px var(--accent);
+  }
+  h2{font-size:19px; margin:2px 0 4px; line-height:1.3}
+  .desc{margin:0; color:var(--ink-soft); font-size:14.5px}
+  .meta{list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; padding:0}
+  .meta li{
+    font-size:12.5px; color:var(--ink-soft); background:color-mix(in srgb, var(--line) 45%, transparent);
+    border-radius:999px; padding:3px 10px;
+  }
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:9px;
+    margin-top:15px; min-height:52px; padding:12px 18px; border-radius:15px;
+    background:var(--ink); color:var(--bg); text-decoration:none;
+    font-size:16.5px; font-weight:600; letter-spacing:.01em;
+    transition:transform .12s ease, opacity .12s ease;
+  }
+  .btn:active{transform:scale(.985); opacity:.9}
+  .btn svg{width:19px; height:19px; flex:0 0 auto}
+
+  .how{background:var(--card); border:1px solid var(--line); border-radius:20px; padding:18px; box-shadow:var(--shadow)}
+  .how h3{font-size:15.5px; margin:0 0 10px}
+  .how ol{margin:0; padding-inline-start:20px; color:var(--ink-soft); font-size:14.5px}
+  .how li{margin-bottom:6px}
+  .how li:last-child{margin-bottom:0}
+  footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26px; line-height:1.8}
+  a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">تحميل مباشر</p>
+    <h1>تطبيقاتي</h1>
+    <p>كل تطبيق بعمله بينزل من هنا بلينك ثابت. مفيش إعلانات، مفيش تتبع، مفيش لينكات بتخلص.</p>
+  </header>
+
+  <main>
+
+    <!-- نسخة الكارت لأي تطبيق جديد: انسخ الـarticle، غيّر --accent والاسم والوصف والسطر واللينك. -->
+    <article class="card" style="--accent:#2f6df6">
+      <div class="head">
+        <div class="icon" aria-hidden="true">م</div>
+        <div>
+          <h2>ملاحظاتي</h2>
+          <p class="desc">ملاحظات عربي بيحفظ لوحده أول ما تكتب، بست خطوط ومجلدات وقوائم مهام.</p>
+        </div>
+      </div>
+      <ul class="meta">
+        <li>الإصدار 1.1</li>
+        <li>1.1 ميجا</li>
+        <li>يشتغل أوفلاين</li>
+        <li>بدون صلاحيات</li>
+      </ul>
+      <a class="btn" href="apps/notes-v1.1.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg>
+        نزّل «ملاحظاتي»
+      </a>
+    </article>
+
+    <article class="card" style="--accent:#0f9d7a">
+      <div class="head">
+        <div class="icon" aria-hidden="true">ي</div>
+        <div>
+          <h2>يومي</h2>
+          <p class="desc">جدولك والدرس الجاي في مكان واحد.</p>
+        </div>
+      </div>
+      <ul class="meta">
+        <li>الإصدار 1.1</li>
+        <li>233 كيلو</li>
+        <li>بدون صلاحيات</li>
+      </ul>
+      <a class="btn" href="apps/yawmi-v1.1.apk" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11.5 12 16l4.5-4.5"/><path d="M5 19h14"/></svg>
+        نزّل «يومي»
+      </a>
+    </article>
+
+  </main>
+
+  <section class="how">
+    <h3>طريقة التثبيت</h3>
+    <ol>
+      <li>نزّل الـAPK من الزر فوق.</li>
+      <li>افتح الملف من الإشعار أو من مجلد التنزيلات.</li>
+      <li>لو التليفون سأل، فعّل «تثبيت من مصدر غير معروف» للتطبيق ده بس.</li>
+    </ol>
+  </section>
+
+  <footer>
+    تطبيقات أندرويد مبنية إيدي · الصفحة دي مش بتجمع أي بيانات عنك.
+  </footer>
+
+</div>
+</body>
+</html>
