@@ -1,0 +1,16 @@
+{
+  "name": "رمز — نقل نص من موبايلك",
+  "short_name": "رمز",
+  "lang": "ar",
+  "dir": "rtl",
+  "description": "حوّل أي نص أو لينك لرمز QR، واقراه بكاميرا جهاز تاني. يشتغل أوفلاين.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fcfcfc",
+  "theme_color": "#fcfcfc",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
