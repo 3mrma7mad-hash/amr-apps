@@ -6883,7 +6883,7 @@ window.SLCore = {
     sun.target = sunTarget;
 
     buildTextures();
-    loadModels(function () { buildWorld(); ready = true; resize(); window.__dbg = { scene: scene, camera: camera, trees: trees }; });
+    loadModels(function () { buildWorld(); ready = true; resize(); window.__dbg = { scene: scene, camera: camera, trees: trees, S: S }; });
     return true;
   }
 
@@ -7282,6 +7282,9 @@ window.SLCore = {
 
   function startWorld() {
     if (!init()) return;
+    // the open world never goes through the 2D startGame(), so this flag was left
+    // false and every on-screen button ignored its press
+    if (C.Input) C.Input.enabled = true;
     S.player = makePlayer();
     S.enemies = [];
     for (let i = 0; i < 30; i++) {
