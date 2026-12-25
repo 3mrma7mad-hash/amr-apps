@@ -68,6 +68,13 @@
   .how li:last-child{margin-bottom:0}
   footer{text-align:center; color:var(--ink-soft); font-size:12.5px; margin-top:26px; line-height:1.8}
   a{color:inherit}
+
+  .offline-downloads{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin:16px 0}
+  .offline-downloads h2{font-size:17px;margin:0 0 8px}
+  .offline-downloads p{margin:0 0 12px;color:var(--ink-soft);font-size:14px}
+  .offline-downloads .offline-links{display:grid;gap:8px}
+  .offline-downloads .btn{margin-top:0;min-height:48px;font-size:15px}
+
 </style>
 </head>
 <body>
@@ -491,6 +498,17 @@
     </article>
 
   </main>
+
+  <section class="offline-downloads" aria-labelledby="offline-title">
+    <h2 id="offline-title">نسخ البحوث — تشتغل من غير نت</h2>
+    <p>نزّل النسخة لفتح البحث والصوت من غير اتصال بالإنترنت.</p>
+    <div class="offline-links">
+      <a class="btn" href="apps/offline/kifah-tiba.html" download="kifah-tiba.html">بحث التاريخ</a>
+      <a class="btn" href="apps/offline/bahth-arabi.html" download="bahth-arabi.html">بحث العربي</a>
+      <a class="btn" href="apps/offline/bahth-physics.html" download="bahth-physics.html">بحث الفيزياء</a>
+      <a class="btn" href="apps/offline/bahth-english.html" download="bahth-english.html">بحث الإنجليزي</a>
+    </div>
+  </section>
 
   <section class="how">
     <h3>طريقة التثبيت</h3>
