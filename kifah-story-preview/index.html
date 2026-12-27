@@ -310,6 +310,7 @@ body.video .scrim{background:
 .s4-l{position:absolute;inset:0;will-change:transform}
 .s4-i{position:absolute;inset:0;background-repeat:no-repeat;background-position:50% 50%;background-size:cover;will-change:transform}
 .s4-plate{transform:translate3d(0,calc(var(--p,0) * -2.6%),0) scale(calc(1.015 + var(--p,0) * .022))}
+.s4-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block;pointer-events:none}
 .s4.fit .s4-plate{inset:var(--tb,60px) 0 var(--bb,78px) 0;transform:none;scale:1}
 .s4.fit .s4-plate .s4-i{background-size:cover;background-position:50% 0%;animation:s4push 26s ease-in-out infinite alternate}
 @keyframes s4push{0%{transform:scale(1) translate3d(0,0,0)}100%{transform:scale(1.055) translate3d(-.7%,-.5%,0)}}
@@ -469,7 +470,7 @@ const LIVE='https://3mrma7mad-hash.github.io/amr-apps/kifah-story/';
 // ---- cinematic scenes: one entry per section. plate/figure paths are the drop-in slots. ----
 const SCENES={
  'ch-0':{plate:'assets/ch0-plate.jpg',ev:'century',atmos:'dust',lt:'l',accent:'255,196,120',grade:'none'},
- 'ch-1':{plate:'assets/ch1-plate.jpg',ev:'name',atmos:'mote',lt:'l',accent:'255,222,168',grade:'none'},
+ 'ch-1':{plate:'assets/ch1-plate.jpg',vid:'s1.mp4',post:'s1.jpg',ev:'name',atmos:'mote',lt:'l',accent:'255,222,168',grade:'none'},
  'ch-2':{plate:'assets/ch2-plate.jpg',ev:'impact',atmos:'ash',lt:'c',accent:'255,150,96',grade:'none'},
  'ch-3':{plate:'assets/ch3-plate.jpg',fit:1,ev:'breathe',atmos:'smoke',lt:'l',accent:'255,214,150',grade:'none'},
  'ch-4':{plate:'assets/ch4-plate.jpg',ev:'court',atmos:'dust',lt:'r',accent:'255,206,140',grade:'none'},
@@ -510,7 +511,9 @@ function buildSections(){
         +(S.fig?';--fig:url('+S.fig+')':'')+(S.figTall?';--fig-tall:url('+S.figTall+')':'')
         +(S.grade?';--grade:'+S.grade:'');
       bg.innerHTML='<div class="s4 ev-'+S.ev+(S.fit?' fit':'')+'" data-atmos="'+S.atmos+'" data-accent="'+S.accent+'" style="'+st+'">'
-        +'<div class="s4-l s4-plate"><div class="s4-i"></div></div>'
+        +'<div class="s4-l s4-plate"><div class="s4-i"></div>'
+        +(S.vid?'<video class="s4-v" muted playsinline loop preload="none" poster="'+S.post+'" data-src="'+S.vid+'"></video>':'')
+        +'</div>'
         +(S.fig?'<div class="s4-l s4-fig"><div class="s4-i"></div></div>':'')
         +'<canvas class="s4-smoke"></canvas>'
         +'<div class="s4-light lt-'+S.lt+'"></div><div class="s4-ev"></div>'
@@ -616,7 +619,10 @@ function showVideo(i){
   vids.forEach((o,k)=>{
     const on=(k===i);
     o.wrap.classList.toggle('on',on);
-    if(o.scene){ o.wrap.classList.toggle('live',on); if(on){ sceneAtmos(o.wrap); } else { sceneStop(o.wrap); } return; }
+    if(o.scene){ o.wrap.classList.toggle('live',on);
+      const v=o.wrap.querySelector('.s4-v');
+      if(v){ if(on){ if(!v.getAttribute('src')&&v.dataset.src){ v.src=v.dataset.src; v.load(); } const p=v.play(); if(p&&p.catch)p.catch(()=>{}); } else { try{ v.pause(); }catch(e){} } }
+      if(on){ sceneAtmos(o.wrap); } else { sceneStop(o.wrap); } return; }
     if(o.hero){ o.wrap.classList.toggle('live',on); if(on)heroEmbers(o.wrap); return; }
     if(on) dust(o.wrap);
     if(!o.video) return;
