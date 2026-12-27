@@ -311,7 +311,8 @@ body.video .scrim{background:
 .s4-i{position:absolute;inset:0;background-repeat:no-repeat;background-position:50% 50%;background-size:cover;will-change:transform}
 .s4-plate{transform:translate3d(0,calc(var(--p,0) * -2.6%),0) scale(calc(1.015 + var(--p,0) * .022))}
 .s4.fit .s4-plate{inset:var(--tb,60px) 0 var(--bb,78px) 0;transform:none;scale:1}
-.s4.fit .s4-plate .s4-i{background-size:cover;background-position:50% 0%;animation:none}
+.s4.fit .s4-plate .s4-i{background-size:cover;background-position:50% 0%;animation:s4push 26s ease-in-out infinite alternate}
+@keyframes s4push{0%{transform:scale(1) translate3d(0,0,0)}100%{transform:scale(1.055) translate3d(-.7%,-.5%,0)}}
 @media (max-aspect-ratio:1/1){.s4.fit .s4-plate .s4-i{background-position:32% 30%}}
 .s4-plate .s4-i{background-image:var(--plate);filter:var(--grade,none);animation:s4drift 32s ease-in-out infinite alternate}
 .s4-fig{inset:var(--tb,60px) 0 var(--bb,78px) 0;transform:translate3d(0,calc(var(--p,0) * -.7%),0)}
