@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>رمز — انقل نص من موبايلك لجهاز تاني</title>
-<meta name="description" content="حوّل أي نص أو لينك لرمز QR يقراه جهاز تاني بكاميرا عادية. يشتغل أوفلاين، من غير تسجيل، ومن غير سيرفر.">
+<meta name="description" content="حوّل أي نص أو لينك لرمز QR يقراه جهاز تاني بكاميرا عادية، أو ابعت نص طويل بكود ٦ حروف. من غير تسجيل.">
 <meta name="theme-color" content="#fcfcfc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131209" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -132,7 +132,7 @@ button{font-family:inherit}
 .tab{
   position:relative;z-index:1;flex:1;min-height:44px;
   border:0;background:transparent;color:var(--ink-2);
-  font-size:16px;line-height:24px;font-weight:500;
+  font-size:15px;line-height:24px;font-weight:500;padding-inline:2px;
   border-radius:var(--r-sm);cursor:pointer;
   transition:color .3s var(--ease);
 }
@@ -141,12 +141,14 @@ button{font-family:inherit}
 .tabs-ink{
   position:absolute;top:var(--s-50);bottom:var(--s-50);
   inset-inline-start:var(--s-50);
-  width:calc(50% - 4px);
+  width:calc(25% - 2px);
   background:var(--card);border-radius:var(--r-sm);
   box-shadow:0 1px 2px rgba(0,0,0,.07);
   transition:transform .5s var(--ease);
 }
 body[data-view="scan"] .tabs-ink{transform:translateX(-100%)}
+body[data-view="send"] .tabs-ink{transform:translateX(-200%)}
+body[data-view="recv"] .tabs-ink{transform:translateX(-300%)}
 
 /* ── الحقول ── */
 .field{margin-top:var(--s-300)}
@@ -294,6 +296,42 @@ textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--ring);outline:
 }
 .toast.show{opacity:1;transform:translateY(0)}
 
+/* ── وضع الكود: نقل نص طويل بكود ٦ حروف ── */
+.send-text{min-height:170px}
+.code-card{
+  margin-top:var(--s-200);padding:var(--s-200);
+  background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r-lg);box-shadow:var(--shadow);
+  text-align:center;
+}
+.code-big{
+  display:block;padding:var(--s-75) 0;
+  font-size:40px;line-height:52px;font-weight:600;
+  letter-spacing:.24em;text-indent:.24em;
+  color:var(--ink);direction:ltr;unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
+  -webkit-user-select:all;user-select:all;
+}
+.code-cap{font-size:12px;line-height:16px;color:var(--ink-3);font-weight:500}
+.code-cap.strong{font-size:14px;line-height:20px;color:var(--ink-2)}
+.code-input{
+  display:block;width:100%;padding:var(--s-100);
+  background:var(--card);color:var(--ink);
+  border:1px solid var(--line-strong);border-radius:var(--r-md);
+  font-family:inherit;font-size:28px;line-height:40px;font-weight:600;
+  text-align:center;letter-spacing:.3em;text-indent:.3em;
+  direction:ltr;unicode-bidi:isolate;text-transform:uppercase;
+  font-variant-numeric:tabular-nums;
+  transition:border-color .3s var(--ease);
+}
+.code-input::placeholder{letter-spacing:.3em;color:var(--line-strong);font-weight:400}
+.code-input:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--ring);outline:none}
+.code-out{margin-top:var(--s-200)}
+.code-out textarea{min-height:180px;font-size:18px;line-height:32px}
+.spinner{display:inline-block;width:12px;height:12px;margin-inline-end:var(--s-50);
+  border:2px solid var(--line-strong);border-top-color:var(--ink-2);border-radius:50%;
+  animation:spin .9s linear infinite;vertical-align:-1px}
+@keyframes spin{to{transform:rotate(360deg)}}
 /* ── حركة أقل لمن يطلبها ── */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:opacity .2s linear!important}
@@ -318,7 +356,7 @@ textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--ring);outline:
       </svg>
       رمز
     </span>
-    <span class="top-note">من غير نت · من غير تسجيل</span>
+    <span class="top-note">من غير تسجيل</span>
   </header>
 
   <main id="main">
@@ -326,6 +364,8 @@ textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--ring);outline:
       <span class="tabs-ink" aria-hidden="true"></span>
       <button class="tab" role="tab" id="tab-gen" aria-controls="view-gen" aria-selected="true" data-tab="gen">توليد</button>
       <button class="tab" role="tab" id="tab-scan" aria-controls="view-scan" aria-selected="false" data-tab="scan" tabindex="-1">قراءة</button>
+      <button class="tab" role="tab" id="tab-send" aria-controls="view-send" aria-selected="false" data-tab="send" tabindex="-1">إرسال</button>
+      <button class="tab" role="tab" id="tab-recv" aria-controls="view-recv" aria-selected="false" data-tab="recv" tabindex="-1">استلام</button>
     </div>
 
     <section id="view-gen" role="tabpanel" aria-labelledby="tab-gen">
@@ -399,6 +439,58 @@ textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--ring);outline:
       </div>
     </section>
 
+
+    <section id="view-send" role="tabpanel" aria-labelledby="tab-send" hidden>
+      <div class="field">
+        <label class="lbl" for="send-text">النص الطويل اللي عايز تنقله</label>
+        <textarea id="send-text" class="send-text" rows="6" dir="auto" placeholder="الصق النص هنا…" spellcheck="false"></textarea>
+        <div class="row-between">
+          <span class="meta-line" id="send-count">لسه فاضي</span>
+          <button class="linkbtn" id="send-clear" type="button">امسح النص</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn btn-primary btn-block" id="send-btn" type="button">طلّع كود</button>
+      </div>
+      <p class="status" id="send-status" role="status" aria-live="polite"></p>
+
+      <div class="code-card" id="code-card" hidden>
+        <p class="code-cap">الكود</p>
+        <span class="code-big" id="code-big" dir="ltr"></span>
+        <p class="code-cap strong" id="code-hint">اكتب الكود ده في الجهاز التاني.</p>
+        <div class="row" style="justify-content:center">
+          <button class="btn btn-ghost btn-sm" id="code-copy" type="button">انسخ الكود</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-recv" role="tabpanel" aria-labelledby="tab-recv" hidden>
+      <div class="field">
+        <label class="lbl" for="recv-code">الكود اللي ظهر في الجهاز التاني</label>
+        <input class="code-input" id="recv-code" type="text" inputmode="latin" autocapitalize="characters"
+               autocomplete="off" spellcheck="false" maxlength="6" dir="ltr" placeholder="ABC234"
+               aria-describedby="recv-hint">
+        <p class="hint" id="recv-hint">٦ حروف أو أرقام، من غير مسافات.</p>
+      </div>
+
+      <div class="row">
+        <button class="btn btn-primary btn-block" id="recv-btn" type="button" disabled>هات النص</button>
+      </div>
+      <p class="status" id="recv-status" role="status" aria-live="polite"></p>
+
+      <div class="code-out" id="recv-out" hidden>
+        <div class="row-between">
+          <label class="lbl" for="recv-text">النص اللي وصل</label>
+          <span class="meta-line" id="recv-count"></span>
+        </div>
+        <textarea id="recv-text" rows="8" dir="auto" readonly spellcheck="false"></textarea>
+        <div class="row">
+          <button class="btn btn-primary btn-sm" id="recv-copy" type="button">انسخ النص</button>
+        </div>
+      </div>
+    </section>
+
     <section class="hist" aria-labelledby="hist-title">
       <div class="hist-head">
         <h2 class="h6" id="hist-title">السجل</h2>
@@ -415,7 +507,7 @@ textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--ring);outline:
   </main>
 
   <footer class="foot">
-    <p>كل حاجة بتحصل جوه المتصفح. مفيش نص بيترفع لأي سيرفر.</p>
+    <p>الـQR بيتولد ويتقري جوه المتصفح، مفيش نت ولا سيرفر. وضع «إرسال» بيعدّي النص على سيرفر عام مفتوح (ntfy.sh) باسم الكود بس، والسيرفر بيمسحه لوحده بعد ساعات.</p>
     <p id="offline-note" hidden>أوفلاين دلوقتي، وكل حاجة شغالة عادي.</p>
     <p><button class="linkbtn" id="install" type="button" hidden>ثبّت رمز على الشاشة</button></p>
   </footer>
@@ -454,6 +546,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var PREFIX = 'QRTX1|';
   var HKEY = 'ramz.hist.v1';
   var DKEY = 'ramz.draft.v1';
+  var SKEY = 'ramz.send.v1';
   var HMAX = 30;
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -471,7 +564,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     partTotal: 0,
     scanText: '',
     lastHit: '',
-    lastHitAt: 0
+    lastHitAt: 0,
+    sendCode: '',
+    recvText: ''
   };
 
   /* ───────── أدوات صغيرة ───────── */
@@ -611,8 +706,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     $('#view-gen').hidden = v !== 'gen';
     $('#view-scan').hidden = v !== 'scan';
+    $('#view-send').hidden = v !== 'send';
+    $('#view-recv').hidden = v !== 'recv';
     if (v !== 'scan') stopCam();
     if (v === 'gen') setTimeout(render, 30);
+    if (v === 'send' || v === 'recv') syncCodeUi();
   }
 
   /* ───────── الكاميرا والقراءة ───────── */
@@ -766,11 +864,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function histSave(list) {
     if (!store(HKEY, JSON.stringify(list))) toast('المتصفح مش بيسمح بالحفظ هنا');
   }
-  function histAdd(dir, text) {
+  function histAdd(dir, text, code) {
     if (!text) return;
     var list = histLoad();
-    if (list.length && list[0].text === text && list[0].dir === dir && Date.now() - list[0].ts < 60000) return;
-    list.unshift({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 6), dir: dir, text: text, ts: Date.now() });
+    if (list.length && list[0].text === text && list[0].dir === dir &&
+        (list[0].code || '') === (code || '') && Date.now() - list[0].ts < 60000) return;
+    list.unshift({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 6), dir: dir, text: text, code: code || '', ts: Date.now() });
     histSave(list.slice(0, HMAX));
     histRender();
   }
@@ -805,7 +904,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       tx.textContent = it.text;
       var mt = document.createElement('p');
       mt.className = 'hist-meta';
-      mt.textContent = (it.dir === 'out' ? 'طلع من الجهاز' : 'اتقري') + ' · ' + whenLabel(it.ts) + ' · ' + nf.format(Array.from(it.text).length) + ' حرف';
+      var where = it.code ? (it.dir === 'out' ? 'اتبعت بكود ' + it.code : 'وصل بكود ' + it.code)
+                          : (it.dir === 'out' ? 'طلع من الجهاز' : 'اتقري');
+      mt.textContent = where + ' · ' + whenLabel(it.ts) + ' · ' + nf.format(Array.from(it.text).length) + ' حرف';
       body.appendChild(tx);
       body.appendChild(mt);
 
@@ -841,9 +942,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         histSave(l); histRender();
       };
 
-      acts.appendChild(bCopy);
-      acts.appendChild(bOpen);
-      acts.appendChild(bDel);
+      if (it.code) {
+        var bCode = document.createElement('button');
+        bCode.className = 'iconbtn';
+        bCode.type = 'button';
+        bCode.setAttribute('aria-label', 'افتح الكود ' + it.code);
+        bCode.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="3.2"/><path d="M11.2 12H20"/><path d="M17 12v3"/><path d="M20 12v3"/></svg>';
+        bCode.onclick = function () { openCode(it); };
+        acts.appendChild(bCopy);
+        acts.appendChild(bCode);
+        acts.appendChild(bOpen);
+        acts.appendChild(bDel);
+      } else {
+        acts.appendChild(bCopy);
+        acts.appendChild(bOpen);
+        acts.appendChild(bDel);
+      }
       li.appendChild(dot);
       li.appendChild(body);
       li.appendChild(acts);
@@ -884,6 +998,175 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }, 400);
   }
 
+
+  /* ───────── وضع الكود: نقل نص طويل بكود ٦ حروف ───────── */
+  var RELAY = 'https://ntfy.sh/';
+  var CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // من غير I وO و0 و1
+  var CODE_LEN = 6;
+
+  function makeCode() {
+    var out = '', i;
+    if (window.crypto && window.crypto.getRandomValues) {
+      var buf = new Uint8Array(CODE_LEN);
+      window.crypto.getRandomValues(buf);
+      for (i = 0; i < CODE_LEN; i++) out += CODE_ALPHA.charAt(buf[i] % CODE_ALPHA.length);
+    } else {
+      for (i = 0; i < CODE_LEN; i++) out += CODE_ALPHA.charAt(Math.floor(Math.random() * CODE_ALPHA.length));
+    }
+    return out;
+  }
+  function topicFor(code) { return RELAY + 'ramz-' + String(code).toLowerCase(); }
+  function cleanCode(v) {
+    var raw = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    var out = '';
+    for (var i = 0; i < raw.length; i++) {
+      if (CODE_ALPHA.indexOf(raw.charAt(i)) !== -1) out += raw.charAt(i);
+    }
+    return out.slice(0, CODE_LEN);
+  }
+  function setMsg(sel, msg, isErr) {
+    var el = $(sel);
+    if (!el) return;
+    el.textContent = msg || '';
+    el.classList.toggle('err', !!isErr);
+  }
+  function syncSendCount() {
+    var el = $('#send-count');
+    if (!el) return;
+    var n = Array.from($('#send-text').value).length;
+    el.textContent = n ? nf.format(n) + ' حرف' : 'لسه فاضي';
+  }
+  function syncRecvBtn() {
+    var b = $('#recv-btn');
+    if (b) b.disabled = cleanCode($('#recv-code').value).length !== CODE_LEN;
+  }
+  function syncCodeUi() {
+    syncSendCount();
+    syncRecvBtn();
+  }
+
+  function showCode(code) {
+    state.sendCode = code;
+    $('#code-big').textContent = code;
+    $('#code-card').hidden = false;
+  }
+
+  function doSend() {
+    var ta = $('#send-text');
+    var text = ta.value;
+    var btn = $('#send-btn');
+    if (!text.replace(/\s+/g, '')) {
+      setMsg('#send-status', 'اكتب أو الصق النص الأول.', true);
+      ta.focus();
+      return;
+    }
+    var code = makeCode();
+    btn.disabled = true;
+    $('#code-card').hidden = true;
+    setMsg('#send-status', 'ببعت…');
+    fetch(topicFor(code), {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      body: text
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.text();
+    }).then(function () {
+      showCode(code);
+      $('#code-hint').textContent = 'اكتب الكود ده في الجهاز التاني. شغال لمدة ساعة.';
+      setMsg('#send-status', 'اتبعت.');
+      histAdd('out', text, code);
+      toast('الكود: ' + code);
+    }).catch(function () {
+      setMsg('#send-status', 'مقدرتش أبعت. اتأكد إن فيه نت وجرّب تاني.', true);
+    }).then(function () {
+      btn.disabled = false;
+    });
+  }
+
+  function doFetchCode() {
+    var input = $('#recv-code');
+    var code = cleanCode(input.value);
+    if (code.length !== CODE_LEN) {
+      setMsg('#recv-status', 'الكود لازم ' + nf.format(CODE_LEN) + ' حروف أو أرقام.', true);
+      input.focus();
+      return;
+    }
+    var btn = $('#recv-btn');
+    btn.disabled = true;
+    $('#recv-out').hidden = true;
+    setMsg('#recv-status', 'بدوّر…');
+    fetch(topicFor(code) + '/json?poll=1&since=1h', { cache: 'no-store' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.text();
+      })
+      .then(function (body) {
+        var newest = null;
+        var lines = String(body).split('\n');
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].trim();
+          if (!line) continue;
+          var ev = null;
+          try { ev = JSON.parse(line); } catch (e) { ev = null; }
+          if (!ev || ev.event !== 'message') continue;
+          if (!newest || (ev.time || 0) >= (newest.time || 0)) newest = ev;
+        }
+        if (!newest) return null;
+        if (newest.attachment && newest.attachment.url) {
+          return fetch(newest.attachment.url, { cache: 'no-store' }).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text();
+          });
+        }
+        return typeof newest.message === 'string' ? newest.message : '';
+      })
+      .then(function (text) {
+        if (text === null) {
+          setMsg('#recv-status', 'مفيش نص بالكود ده. اتأكد من الحروف وجرّب تاني، أو خلّي الجهاز التاني يبعته من جديد.', true);
+          return;
+        }
+        if (!text) {
+          setMsg('#recv-status', 'الكود ده وصله حاجة فاضية. جرّب تاني.', true);
+          return;
+        }
+        state.recvText = text;
+        $('#recv-text').value = text;
+        $('#recv-count').textContent = nf.format(Array.from(text).length) + ' حرف';
+        $('#recv-out').hidden = false;
+        setMsg('#recv-status', 'وصل النص كامل.');
+        histAdd('in', text, code);
+        if (navigator.vibrate) navigator.vibrate(60);
+      })
+      .catch(function () {
+        setMsg('#recv-status', 'مقدرتش أوصل للسيرفر. اتأكد إن فيه نت وجرّب تاني.', true);
+      })
+      .then(function () {
+        syncRecvBtn();
+      });
+  }
+
+  function openCode(it) {
+    if (it.dir === 'out') {
+      $('#send-text').value = it.text;
+      store(SKEY, it.text);
+      syncSendCount();
+      showCode(it.code);
+      $('#code-hint').textContent = 'الكود ده اتبعت بيه النص. شغال لمدة ساعة من وقت الإرسال.';
+      setMsg('#send-status', '');
+      setView('send');
+    } else {
+      $('#recv-code').value = it.code;
+      syncRecvBtn();
+      state.recvText = it.text;
+      $('#recv-text').value = it.text;
+      $('#recv-count').textContent = nf.format(Array.from(it.text).length) + ' حرف';
+      $('#recv-out').hidden = false;
+      setMsg('#recv-status', '');
+      setView('recv');
+    }
+  }
+
   /* ───────── التهيئة ───────── */
   function init() {
     if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) {
@@ -918,17 +1201,62 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if (state.page < state.chunks.length - 1) { state.page++; render(); }
     });
 
+    var ORDER = ['gen', 'scan', 'send', 'recv'];
     document.querySelectorAll('.tab').forEach(function (b) {
       b.addEventListener('click', function () { setView(b.dataset.tab); });
       b.addEventListener('keydown', function (e) {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-          var other = b.dataset.tab === 'gen' ? 'scan' : 'gen';
-          setView(other);
-          document.querySelector('.tab[data-tab="' + other + '"]').focus();
+          var idx = ORDER.indexOf(b.dataset.tab);
+          if (idx < 0) return;
+          var step = e.key === 'ArrowLeft' ? 1 : -1;   // في العربي الشمال = التالي
+          var v = ORDER[(idx + step + ORDER.length) % ORDER.length];
+          setView(v);
+          document.querySelector('.tab[data-tab="' + v + '"]').focus();
           e.preventDefault();
         }
       });
     });
+
+    /* وضع الكود */
+    var sendTa = $('#send-text');
+    var savedSend = read(SKEY) || '';
+    if (savedSend) sendTa.value = savedSend;
+    syncSendCount();
+    var sTimer = 0;
+    sendTa.addEventListener('input', function () {
+      syncSendCount();
+      clearTimeout(sTimer);
+      sTimer = setTimeout(function () { store(SKEY, sendTa.value); }, 400);
+    });
+    $('#send-clear').addEventListener('click', function () {
+      sendTa.value = '';
+      store(SKEY, '');
+      state.sendCode = '';
+      $('#code-card').hidden = true;
+      syncSendCount();
+      setMsg('#send-status', '');
+      sendTa.focus();
+    });
+    $('#send-btn').addEventListener('click', doSend);
+    $('#code-copy').addEventListener('click', function () {
+      copyText(state.sendCode, 'الكود اتنسخ.');
+    });
+
+    var recvIn = $('#recv-code');
+    recvIn.addEventListener('input', function () {
+      var c = cleanCode(recvIn.value);
+      if (recvIn.value !== c) recvIn.value = c;
+      syncRecvBtn();
+      setMsg('#recv-status', '');
+    });
+    recvIn.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); doFetchCode(); }
+    });
+    $('#recv-btn').addEventListener('click', doFetchCode);
+    $('#recv-copy').addEventListener('click', function () {
+      copyText($('#recv-text').value, 'النص اتنسخ.');
+    });
+    syncRecvBtn();
 
     $('#cam-btn').addEventListener('click', function () {
       if (cam.stream) { stopCam(); setStatus('الكاميرا اتقفلت.'); }
