@@ -1156,79 +1156,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ta.focus();
       return;
     }
-    var parts = chunkText(text);
-    if (!parts.length) {
-      setMsg('#send-status', 'اكتب أو الصق النص الأول.', true);
-      return;
-    }
     var code = makeCode();
     var topic = topicName(code);
-    var hostIdx = 0;
     btn.disabled = true;
     $('#code-card').hidden = true;
+    setMsg('#send-status', 'ببعت…');
 
-    function progress(done) {
-      setMsg('#send-status', parts.length > 1
-        ? 'ببعت ' + nf.format(done) + ' من ' + nf.format(parts.length) + '…'
-        : 'ببعت…');
-    }
-    progress(0);
-
-    function postAll() {
-      var i = 0;
-      function step() {
-        if (i >= parts.length) return Promise.resolve();
-        var idx = i + 1;
-        return postPart(topic, parts, idx, hostIdx).then(function (r) {
-          hostIdx = r.hostIdx;
-          i = idx;
-          progress(i);
-          return step();
-        });
+    var fails = [];
+    function tryHost(k) {
+      if (k >= RELAYS.length) {
+        var e = new Error('failed');
+        e.fails = fails;
+        throw e;
       }
-      return step();
-    }
-
-    function verify(round) {
-      return collectParts(topic).then(function (res) {
-        var missing = [], i;
-        for (i = 1; i <= parts.length; i++) if (typeof res.got[i] !== 'string') missing.push(i);
-        if (!missing.length) return true;
-        if (round >= 3) return false;
-        setMsg('#send-status', 'السيرفر ناقص ' + nf.format(missing.length) + ' جزء، ببعته تاني…');
-        var k = 0;
-        function again() {
-          if (k >= missing.length) return Promise.resolve();
-          var idx = missing[k++];
-          return postPart(topic, parts, idx, hostIdx).then(function (r) {
-            hostIdx = r.hostIdx;
-            return again();
-          }, function () {
-            return again();
-          });
-        }
-        return again().then(function () { return verify(round + 1); });
+      return postOne(RELAYS[k], topic, text).then(function () {
+        return k;
+      }, function (err) {
+        fails.push(err);
+        return tryHost(k + 1);
       });
     }
 
-    postAll().then(function () {
-      if (parts.length > 40) return true;   // عدد كبير أوي: منعملش تحقق زيادة عشان حدود السيرفر
-      return verify(0);
-    }).then(function (complete) {
-      if (!complete) {
-        setMsg('#send-status', 'الأجزاء مش كلها وصلت للسيرفر. جرّب «طلّع كود» تاني.', true);
-        return;
-      }
+    tryHost(0).then(function () {
       showCode(code);
-      $('#code-hint').textContent = parts.length > 1
-        ? 'اكتب الكود ده في الجهاز التاني. النص اتبعت على ' + nf.format(parts.length) + ' أجزاء والجهاز التاني هيجمّعها لوحده. شغال لمدة ساعة.'
-        : 'اكتب الكود ده في الجهاز التاني. شغال لمدة ساعة.';
+      $('#code-hint').textContent = 'اكتب الكود ده في الجهاز التاني. شغال لمدة ساعة.';
       setMsg('#send-status', 'اتبعت.');
       histAdd('out', text, code);
       toast('الكود: ' + code);
     }).catch(function (e) {
-      var fails = (e && e.fails) || [e];
-      setMsg('#send-status', 'فشل البعت — ' + errLine(fails), true);
+      setMsg('#send-status', 'فشل البعت — ' + errLine((e && e.fails) || [e]), true);
     }).then(function () {
       btn.disabled = false;
     });
