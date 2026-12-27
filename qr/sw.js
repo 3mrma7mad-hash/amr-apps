@@ -1,5 +1,5 @@
 /* Service worker لـ«رمز»: بيخزّن الصفحة كاملة عشان تشتغل أوفلاين بعد أول فتح. */
-var CACHE = 'ramz-v1';
+var CACHE = 'ramz-v2';
 var ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
