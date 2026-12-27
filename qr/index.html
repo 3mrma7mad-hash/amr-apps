@@ -507,7 +507,7 @@ textarea:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--ring);outline:
   </main>
 
   <footer class="foot">
-    <p>الـQR بيتولد ويتقري جوه المتصفح، مفيش نت ولا سيرفر. وضع «إرسال» بيعدّي النص على سيرفر عام مفتوح (ntfy.sh) باسم الكود بس، والسيرفر بيمسحه لوحده بعد ساعات.</p>
+    <p>الـQR بيتولد ويتقري جوه المتصفح، مفيش نت ولا سيرفر. وضع «إرسال» بيعدّي النص على سيرفر ntfy عام مفتوح باسم الكود بس، والسيرفر بيمسحه لوحده بعد ساعات.</p>
     <p id="offline-note" hidden>أوفلاين دلوقتي، وكل حاجة شغالة عادي.</p>
     <p><button class="linkbtn" id="install" type="button" hidden>ثبّت رمز على الشاشة</button></p>
   </footer>
@@ -1000,12 +1000,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 
   /* ───────── وضع الكود: نقل نص طويل بكود ٦ حروف ───────── */
-  var RELAY = 'https://ntfy.sh/';
+  var RELAYS = ['https://ntfy.mzte.de', 'https://ntfy.adminforge.de'];
   var CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // من غير I وO و0 و1
   var CODE_LEN = 6;
   var PART_CHARS = 2500;   // أقصى عدد حروف في الجزء الواحد
-  var PART_BYTES = 3600;   // أقصى حجم للجزء، عشان يفضل رسالة عادية على ntfy (الحد 4096 بايت)
+  var PART_BYTES = 3600;   // أقصى حجم للجزء، عشان يفضل رسالة عادية (حد الرسالة 4096 بايت)
 
+  function hostName(url) { return String(url || '').replace(/^https?:\/\//, ''); }
   function makeCode() {
     var out = '', i;
     if (window.crypto && window.crypto.getRandomValues) {
@@ -1017,7 +1018,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return out;
   }
-  function topicFor(code) { return RELAY + 'ramz-' + String(code).toLowerCase(); }
+  function topicName(code) { return 'ramz-' + String(code).toLowerCase(); }
   function cleanCode(v) {
     var raw = String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
     var out = '';
@@ -1088,25 +1089,62 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '{"i":' + idx + ',"n":' + total + ',"t":' + JSON.stringify(text) + '}';
   }
 
-  function postParts(code, parts, onProgress) {
-    var i = 0;
-    function step() {
-      if (i >= parts.length) return Promise.resolve();
-      var idx = i + 1;
-      var body = partBody(idx, parts.length, parts[i]);
-      return fetch(topicFor(code), {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-        body: body
-      }).then(function (res) {
-        if (res.status === 429) throw new Error('busy');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        i = idx;
-        if (onProgress) onProgress(i, parts.length);
-        return step();
+  /* سطر الخطأ فيه اسم السيرفر والحالة، عشان صورة واحدة تكفي للتشخيص */
+  function errLine(list) {
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i] || {};
+      var h = hostName(e.host || '');
+      var tail;
+      if (e.status) tail = String(e.status);
+      else if (e.name && e.name !== 'Error') tail = e.name;
+      else tail = e.message || 'فشل';
+      out.push((h ? h + ': ' : '') + tail);
+    }
+    return out.join(' · ');
+  }
+
+  function postOne(host, topic, body) {
+    return fetch(host + '/' + topic, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      body: body
+    }).then(function (res) {
+      if (!res.ok) {
+        var e = new Error('HTTP ' + res.status);
+        e.host = host;
+        e.status = res.status;
+        throw e;
+      }
+      return res;
+    }, function (err) {
+      var e = new Error((err && err.message) || 'network');
+      e.host = host;
+      e.name = (err && err.name) || 'Error';
+      e.network = true;
+      throw e;
+    });
+  }
+
+  /* بيعت جزء، ولو السيرفر الأول رفض بيجرب التاني */
+  function postPart(topic, parts, idx, preferIdx) {
+    var order = [preferIdx, (preferIdx + 1) % RELAYS.length];
+    var fails = [];
+    function tryAt(k) {
+      if (k >= order.length) {
+        var e = new Error('failed');
+        e.fails = fails;
+        throw e;
+      }
+      var hi = order[k];
+      return postOne(RELAYS[hi], topic, partBody(idx, parts.length, parts[idx - 1])).then(function () {
+        return { hostIdx: hi };
+      }, function (err) {
+        fails.push(err);
+        return tryAt(k + 1);
       });
     }
-    return step();
+    return tryAt(0);
   }
 
   function doSend() {
@@ -1124,15 +1162,63 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return;
     }
     var code = makeCode();
+    var topic = topicName(code);
+    var hostIdx = 0;
     btn.disabled = true;
     $('#code-card').hidden = true;
-    var prog = function (done, total) {
-      setMsg('#send-status', total > 1
-        ? 'ببعت ' + nf.format(done) + ' من ' + nf.format(total) + '…'
+
+    function progress(done) {
+      setMsg('#send-status', parts.length > 1
+        ? 'ببعت ' + nf.format(done) + ' من ' + nf.format(parts.length) + '…'
         : 'ببعت…');
-    };
-    prog(0, parts.length);
-    postParts(code, parts, prog).then(function () {
+    }
+    progress(0);
+
+    function postAll() {
+      var i = 0;
+      function step() {
+        if (i >= parts.length) return Promise.resolve();
+        var idx = i + 1;
+        return postPart(topic, parts, idx, hostIdx).then(function (r) {
+          hostIdx = r.hostIdx;
+          i = idx;
+          progress(i);
+          return step();
+        });
+      }
+      return step();
+    }
+
+    function verify(round) {
+      return collectParts(topic).then(function (res) {
+        var missing = [], i;
+        for (i = 1; i <= parts.length; i++) if (typeof res.got[i] !== 'string') missing.push(i);
+        if (!missing.length) return true;
+        if (round >= 2) return false;
+        setMsg('#send-status', 'السيرفر ناقص ' + nf.format(missing.length) + ' جزء، ببعته تاني…');
+        var k = 0;
+        function again() {
+          if (k >= missing.length) return Promise.resolve();
+          var idx = missing[k++];
+          return postPart(topic, parts, idx, hostIdx).then(function (r) {
+            hostIdx = r.hostIdx;
+            return again();
+          }, function () {
+            return again();
+          });
+        }
+        return again().then(function () { return verify(round + 1); });
+      });
+    }
+
+    postAll().then(function () {
+      if (parts.length > 40) return true;   // عدد كبير أوي: منعملش تحقق زيادة عشان حدود السيرفر
+      return verify(0);
+    }).then(function (complete) {
+      if (!complete) {
+        setMsg('#send-status', 'الأجزاء مش كلها وصلت للسيرفر. جرّب «طلّع كود» تاني.', true);
+        return;
+      }
       showCode(code);
       $('#code-hint').textContent = parts.length > 1
         ? 'اكتب الكود ده في الجهاز التاني. النص اتبعت على ' + nf.format(parts.length) + ' أجزاء والجهاز التاني هيجمّعها لوحده. شغال لمدة ساعة.'
@@ -1141,9 +1227,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       histAdd('out', text, code);
       toast('الكود: ' + code);
     }).catch(function (e) {
-      setMsg('#send-status', (e && e.message === 'busy')
-        ? 'السيرفر مشغول شوية. استنى دقيقة وجرّب تاني.'
-        : 'مقدرتش أبعت. اتأكد إن فيه نت وجرّب تاني.', true);
+      var fails = (e && e.fails) || [e];
+      setMsg('#send-status', 'فشل البعت — ' + errLine(fails), true);
     }).then(function () {
       btn.disabled = false;
     });
@@ -1159,6 +1244,71 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return { i: 1, n: 1, t: raw, plain: true };
   }
 
+  function mergeParts(merged, raw) {
+    var part = parsePart(raw);
+    if (!part) return;
+    if (part.plain) {
+      if (merged.plain === null) merged.plain = part.t;
+      return;
+    }
+    if (typeof merged.got[part.i] !== 'string') merged.got[part.i] = part.t;
+    if (part.n > merged.total) merged.total = part.n;
+  }
+
+  /* بيقرا الموضوع من السيرفرين وبيجمع الأجزاء */
+  function collectParts(topic) {
+    var merged = { got: {}, total: 0, plain: null, errors: [] };
+    function one(host) {
+      return fetch(host + '/' + topic + '/json?poll=1', { cache: 'no-store' })
+        .then(function (res) {
+          if (!res.ok) {
+            var e = new Error('HTTP ' + res.status);
+            e.status = res.status;
+            e.host = host;
+            throw e;
+          }
+          return res.text();
+        })
+        .then(function (body) {
+          var evs = [];
+          var lines = String(body).split('\n');
+          for (var i = 0; i < lines.length; i++) {
+            var line = lines[i].trim();
+            if (!line) continue;
+            var ev = null;
+            try { ev = JSON.parse(line); } catch (err) { ev = null; }
+            if (ev && ev.event === 'message') evs.push(ev);
+          }
+          return Promise.all(evs.map(function (ev) {
+            if (ev.attachment && ev.attachment.url) {
+              return fetch(ev.attachment.url, { cache: 'no-store' })
+                .then(function (r) { return r.ok ? r.text() : ''; })
+                .catch(function () { return ''; });
+            }
+            return Promise.resolve(typeof ev.message === 'string' ? ev.message : '');
+          })).then(function (bodies) {
+            for (var k = 0; k < bodies.length; k++) mergeParts(merged, bodies[k]);
+          });
+        })
+        .catch(function (err) {
+          merged.errors.push(err && err.host ? err : { host: host, message: 'failed' });
+        });
+    }
+    return RELAYS.reduce(function (p, h) {
+      return p.then(function () { return one(h); });
+    }, Promise.resolve()).then(function () { return merged; });
+  }
+
+  function showReceived(text, total) {
+    state.recvText = text;
+    $('#recv-text').value = text;
+    $('#recv-count').textContent = nf.format(Array.from(text).length) + ' حرف' +
+      (total > 1 ? ' · ' + nf.format(total) + ' جزء' : '');
+    $('#recv-out').hidden = false;
+    setMsg('#recv-status', 'وصل النص كامل.');
+    if (navigator.vibrate) navigator.vibrate(60);
+  }
+
   function doFetchCode() {
     var input = $('#recv-code');
     var code = cleanCode(input.value);
@@ -1171,81 +1321,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     btn.disabled = true;
     $('#recv-out').hidden = true;
     setMsg('#recv-status', 'بدوّر…');
-    fetch(topicFor(code) + '/json?poll=1&since=1h', { cache: 'no-store' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.text();
-      })
-      .then(function (body) {
-        var evs = [];
-        var lines = String(body).split('\n');
-        for (var i = 0; i < lines.length; i++) {
-          var line = lines[i].trim();
-          if (!line) continue;
-          var ev = null;
-          try { ev = JSON.parse(line); } catch (e) { ev = null; }
-          if (ev && ev.event === 'message') evs.push(ev);
+    collectParts(topicName(code)).then(function (res) {
+      if (res.total > 0) {
+        var missing = [], out = '', i;
+        for (i = 1; i <= res.total; i++) {
+          if (typeof res.got[i] === 'string') out += res.got[i];
+          else missing.push(i);
         }
-        if (!evs.length) return null;
-        return Promise.all(evs.map(function (ev) {
-          if (ev.attachment && ev.attachment.url) {
-            return fetch(ev.attachment.url, { cache: 'no-store' })
-              .then(function (r) { return r.ok ? r.text() : ''; })
-              .catch(function () { return ''; });
-          }
-          return Promise.resolve(typeof ev.message === 'string' ? ev.message : '');
-        })).then(function (bodies) {
-          var got = {}, total = 0, plain = null;
-          for (var k = 0; k < bodies.length; k++) {
-            var part = parsePart(bodies[k]);
-            if (!part) continue;
-            if (part.plain) { plain = part.t; continue; }
-            got[part.i] = part.t;
-            if (part.n > total) total = part.n;
-          }
-          if (total > 0) {
-            var missing = [], out = '';
-            for (var idx = 1; idx <= total; idx++) {
-              if (typeof got[idx] === 'string') out += got[idx];
-              else missing.push(idx);
-            }
-            if (missing.length) return { missing: missing, total: total };
-            return { text: out, total: total };
-          }
-          if (plain !== null) return { text: plain, total: 1 };
-          return null;
-        });
-      })
-      .then(function (result) {
-        if (result === null) {
-          setMsg('#recv-status', 'مفيش نص بالكود ده. اتأكد من الحروف وجرّب تاني، أو خلّي الجهاز التاني يبعته من جديد.', true);
-          return;
-        }
-        if (result.missing) {
-          var list = result.missing.map(function (x) { return nf.format(x); }).join('، ');
-          setMsg('#recv-status', 'ناقص الجزء ' + list + ' من ' + nf.format(result.total) +
+        if (missing.length) {
+          var list = missing.map(function (x) { return nf.format(x); }).join('، ');
+          setMsg('#recv-status', 'ناقص الجزء ' + list + ' من ' + nf.format(res.total) +
             '. دوس «هات النص» تاني بعد شوية.', true);
           return;
         }
-        if (!result.text) {
-          setMsg('#recv-status', 'الكود ده وصله حاجة فاضية. جرّب تاني.', true);
-          return;
-        }
-        state.recvText = result.text;
-        $('#recv-text').value = result.text;
-        $('#recv-count').textContent = nf.format(Array.from(result.text).length) + ' حرف' +
-          (result.total > 1 ? ' · ' + nf.format(result.total) + ' جزء' : '');
-        $('#recv-out').hidden = false;
-        setMsg('#recv-status', 'وصل النص كامل.');
-        histAdd('in', result.text, code);
-        if (navigator.vibrate) navigator.vibrate(60);
-      })
-      .catch(function () {
-        setMsg('#recv-status', 'مقدرتش أوصل للسيرفر. اتأكد إن فيه نت وجرّب تاني.', true);
-      })
-      .then(function () {
-        syncRecvBtn();
-      });
+        showReceived(out, res.total);
+        histAdd('in', out, code);
+        return;
+      }
+      if (res.plain !== null) {
+        showReceived(res.plain, 1);
+        histAdd('in', res.plain, code);
+        return;
+      }
+      if (res.errors.length >= RELAYS.length) {
+        setMsg('#recv-status', 'مفيش اتصال بالسيرفر — ' + errLine(res.errors), true);
+        return;
+      }
+      setMsg('#recv-status', 'مفيش نص بالكود ده. اتأكد من الحروف وجرّب تاني، أو خلّي الجهاز التاني يبعته من جديد.', true);
+    }).catch(function (e) {
+      setMsg('#recv-status', 'حصل خطأ — ' + errLine([e]), true);
+    }).then(function () {
+      syncRecvBtn();
+    });
   }
 
   function openCode(it) {
