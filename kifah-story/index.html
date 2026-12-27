@@ -484,6 +484,7 @@ function showVideo(i){
     o.wrap.classList.toggle('on',on);
     if(o.hero){ o.wrap.classList.toggle('live',on); if(on)heroEmbers(o.wrap); return; }
     if(on) dust(o.wrap);
+    if(!o.video) return;
     if(on){
       if(!o.video.getAttribute('src')&&o.video.dataset.src){ o.video.src=o.video.dataset.src; o.video.load(); }
       const p=o.video.play(); if(p&&p.catch)p.catch(()=>{});
