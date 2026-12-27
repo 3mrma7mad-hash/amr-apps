@@ -1000,7 +1000,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
 
   /* ───────── وضع الكود: نقل نص طويل بكود ٦ حروف ───────── */
-  var RELAYS = ['https://ntfy.mzte.de', 'https://ntfy.adminforge.de'];
+  var RELAYS = ['https://ntfy.adminforge.de', 'https://ntfy.mzte.de'];
   var CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // من غير I وO و0 و1
   var CODE_LEN = 6;
   var PART_CHARS = 2500;   // أقصى عدد حروف في الجزء الواحد
@@ -1194,7 +1194,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var missing = [], i;
         for (i = 1; i <= parts.length; i++) if (typeof res.got[i] !== 'string') missing.push(i);
         if (!missing.length) return true;
-        if (round >= 2) return false;
+        if (round >= 3) return false;
         setMsg('#send-status', 'السيرفر ناقص ' + nf.format(missing.length) + ' جزء، ببعته تاني…');
         var k = 0;
         function again() {
