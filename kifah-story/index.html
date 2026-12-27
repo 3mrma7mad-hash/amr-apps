@@ -188,7 +188,7 @@ footer a{color:var(--gold);text-decoration:none;border-bottom:1px solid var(--go
   display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;transition:opacity .5s;pointer-events:none}
 .hintscroll.show{opacity:1}
 .hintscroll i{width:1px;height:26px;background:linear-gradient(to bottom,var(--gold-dim),transparent);animation:drop 1.8s infinite}
-@keyframes drop{0%{transform:scaleY(.2);transform-origin:top}60%,100%{transform:scaleY(1);transform-origin:top;opacity:.2}}
+@keyframes drop{0%,100%{transform:scaleY(.2);opacity:.35;transform-origin:top}60%{transform:scaleY(1);opacity:.2;transform-origin:top}}
 
 @media (max-aspect-ratio:1/1){
   .scrim{background:
@@ -293,7 +293,7 @@ body.video .scrim{background:
 @keyframes fxflick{from{opacity:.28}to{opacity:.74}}
 .bgv .fx-rake{position:absolute;inset:-12%;pointer-events:none;mix-blend-mode:screen;
   background:linear-gradient(104deg,transparent 36%,rgba(255,240,208,.22) 50%,transparent 64%);
-  animation:rake 13s linear infinite}
+  animation:rake 13s ease-in-out infinite alternate}
 @keyframes rake{0%{transform:translateX(-42%)}100%{transform:translateX(42%)}}
 .bgv .fx-glint{position:absolute;inset:-12%;pointer-events:none;mix-blend-mode:screen;
   background:linear-gradient(112deg,transparent 44%,rgba(255,246,214,.34) 50%,transparent 56%);
@@ -574,17 +574,20 @@ function heroEmbers(wrap){
 
 // ---------- dust / embers for every section ----------
 function dust(wrap){
-  const c=wrap.querySelector('.fx-dust'); if(!c||c.dataset.on) return; c.dataset.on='1';
-  const ctx=c.getContext('2d'), dpr=Math.min(2,window.devicePixelRatio||1);
+  const c=wrap.querySelector('.fx-dust'); if(!c) return;
+  if(c._running) return;
+  c._running=true;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  const ctx=c.getContext('2d');
   function size(){ c.width=Math.round(c.clientWidth*dpr); c.height=Math.round(c.clientHeight*dpr); }
-  size(); window.addEventListener('resize',size);
-  const N = wrap.classList.contains('hero25')?0:56;
-  const P=[]; for(let i=0;i<N;i++) P.push(mk(true));
+  if(!c.dataset.init){ size(); window.addEventListener('resize',size); c.dataset.init='1'; }
   function mk(init){ return {x:Math.random()*c.width, y:init?Math.random()*c.height:c.height+20*dpr,
     r:(.7+Math.random()*2.4)*dpr, vy:(.18+Math.random()*.55)*dpr, vx:(-.22+Math.random()*.44)*dpr,
     ph:Math.random()*6.28, sp:.01+Math.random()*.025, life:0, max:360+Math.random()*560}; }
+  if(!c._P){ c._P=[]; for(let i=0;i<56;i++) c._P.push(mk(true)); }
+  const P=c._P;
   function frame(){
-    if(!wrap.classList.contains('on')) return;
+    if(!wrap.classList.contains('on')){ c._running=false; return; }
     ctx.clearRect(0,0,c.width,c.height);
     for(let i=0;i<P.length;i++){
       const p=P[i]; p.life++; p.ph+=p.sp; p.x+=p.vx+Math.sin(p.ph)*.3*dpr; p.y-=p.vy;
