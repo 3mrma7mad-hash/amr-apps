@@ -1003,6 +1003,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var RELAY = 'https://ntfy.sh/';
   var CODE_ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // من غير I وO و0 و1
   var CODE_LEN = 6;
+  var PART_CHARS = 2500;   // أقصى عدد حروف في الجزء الواحد
+  var PART_BYTES = 3600;   // أقصى حجم للجزء، عشان يفضل رسالة عادية على ntfy (الحد 4096 بايت)
 
   function makeCode() {
     var out = '', i;
@@ -1044,11 +1046,67 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     syncSendCount();
     syncRecvBtn();
   }
-
   function showCode(code) {
     state.sendCode = code;
     $('#code-big').textContent = code;
     $('#code-card').hidden = false;
+  }
+
+  /* تكلفة الحرف بعد ما يتكتب جوه JSON */
+  function escCost(ch) {
+    var c = ch.charCodeAt(0);
+    if (ch === '"' || ch === '\\') return 1;
+    if (c === 8 || c === 9 || c === 10 || c === 12 || c === 13) return 1;
+    if (c < 32) return 5;
+    return 0;
+  }
+
+  /* تقسيم النص لأجزاء: من غير ما نكسر حرف مركّب (surrogate pair) */
+  function chunkText(text) {
+    var parts = [], cur = '', curBytes = 0, curChars = 0;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text.charAt(i);
+      var code = text.charCodeAt(i);
+      if (code >= 0xD800 && code <= 0xDBFF && i + 1 < text.length) {
+        var next = text.charCodeAt(i + 1);
+        if (next >= 0xDC00 && next <= 0xDFFF) { ch = text.slice(i, i + 2); i++; }
+      }
+      var b = bytes(ch) + escCost(ch);
+      if (curChars > 0 && (curChars >= PART_CHARS || curBytes + b > PART_BYTES)) {
+        parts.push(cur);
+        cur = ''; curBytes = 0; curChars = 0;
+      }
+      cur += ch;
+      curBytes += b;
+      curChars++;
+    }
+    if (cur) parts.push(cur);
+    return parts;
+  }
+
+  function partBody(idx, total, text) {
+    return '{"i":' + idx + ',"n":' + total + ',"t":' + JSON.stringify(text) + '}';
+  }
+
+  function postParts(code, parts, onProgress) {
+    var i = 0;
+    function step() {
+      if (i >= parts.length) return Promise.resolve();
+      var idx = i + 1;
+      var body = partBody(idx, parts.length, parts[i]);
+      return fetch(topicFor(code), {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        body: body
+      }).then(function (res) {
+        if (res.status === 429) throw new Error('busy');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        i = idx;
+        if (onProgress) onProgress(i, parts.length);
+        return step();
+      });
+    }
+    return step();
   }
 
   function doSend() {
@@ -1060,28 +1118,45 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ta.focus();
       return;
     }
+    var parts = chunkText(text);
+    if (!parts.length) {
+      setMsg('#send-status', 'اكتب أو الصق النص الأول.', true);
+      return;
+    }
     var code = makeCode();
     btn.disabled = true;
     $('#code-card').hidden = true;
-    setMsg('#send-status', 'ببعت…');
-    fetch(topicFor(code), {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
-      body: text
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.text();
-    }).then(function () {
+    var prog = function (done, total) {
+      setMsg('#send-status', total > 1
+        ? 'ببعت ' + nf.format(done) + ' من ' + nf.format(total) + '…'
+        : 'ببعت…');
+    };
+    prog(0, parts.length);
+    postParts(code, parts, prog).then(function () {
       showCode(code);
-      $('#code-hint').textContent = 'اكتب الكود ده في الجهاز التاني. شغال لمدة ساعة.';
+      $('#code-hint').textContent = parts.length > 1
+        ? 'اكتب الكود ده في الجهاز التاني. النص اتبعت على ' + nf.format(parts.length) + ' أجزاء والجهاز التاني هيجمّعها لوحده. شغال لمدة ساعة.'
+        : 'اكتب الكود ده في الجهاز التاني. شغال لمدة ساعة.';
       setMsg('#send-status', 'اتبعت.');
       histAdd('out', text, code);
       toast('الكود: ' + code);
-    }).catch(function () {
-      setMsg('#send-status', 'مقدرتش أبعت. اتأكد إن فيه نت وجرّب تاني.', true);
+    }).catch(function (e) {
+      setMsg('#send-status', (e && e.message === 'busy')
+        ? 'السيرفر مشغول شوية. استنى دقيقة وجرّب تاني.'
+        : 'مقدرتش أبعت. اتأكد إن فيه نت وجرّب تاني.', true);
     }).then(function () {
       btn.disabled = false;
     });
+  }
+
+  function parsePart(raw) {
+    if (!raw) return null;
+    var obj = null;
+    try { obj = JSON.parse(raw); } catch (e) { obj = null; }
+    if (obj && typeof obj.t === 'string' && typeof obj.i === 'number' && typeof obj.n === 'number') {
+      return { i: obj.i, n: obj.n, t: obj.t };
+    }
+    return { i: 1, n: 1, t: raw, plain: true };
   }
 
   function doFetchCode() {
@@ -1102,40 +1177,67 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return res.text();
       })
       .then(function (body) {
-        var newest = null;
+        var evs = [];
         var lines = String(body).split('\n');
         for (var i = 0; i < lines.length; i++) {
           var line = lines[i].trim();
           if (!line) continue;
           var ev = null;
           try { ev = JSON.parse(line); } catch (e) { ev = null; }
-          if (!ev || ev.event !== 'message') continue;
-          if (!newest || (ev.time || 0) >= (newest.time || 0)) newest = ev;
+          if (ev && ev.event === 'message') evs.push(ev);
         }
-        if (!newest) return null;
-        if (newest.attachment && newest.attachment.url) {
-          return fetch(newest.attachment.url, { cache: 'no-store' }).then(function (r) {
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.text();
-          });
-        }
-        return typeof newest.message === 'string' ? newest.message : '';
+        if (!evs.length) return null;
+        return Promise.all(evs.map(function (ev) {
+          if (ev.attachment && ev.attachment.url) {
+            return fetch(ev.attachment.url, { cache: 'no-store' })
+              .then(function (r) { return r.ok ? r.text() : ''; })
+              .catch(function () { return ''; });
+          }
+          return Promise.resolve(typeof ev.message === 'string' ? ev.message : '');
+        })).then(function (bodies) {
+          var got = {}, total = 0, plain = null;
+          for (var k = 0; k < bodies.length; k++) {
+            var part = parsePart(bodies[k]);
+            if (!part) continue;
+            if (part.plain) { plain = part.t; continue; }
+            got[part.i] = part.t;
+            if (part.n > total) total = part.n;
+          }
+          if (total > 0) {
+            var missing = [], out = '';
+            for (var idx = 1; idx <= total; idx++) {
+              if (typeof got[idx] === 'string') out += got[idx];
+              else missing.push(idx);
+            }
+            if (missing.length) return { missing: missing, total: total };
+            return { text: out, total: total };
+          }
+          if (plain !== null) return { text: plain, total: 1 };
+          return null;
+        });
       })
-      .then(function (text) {
-        if (text === null) {
+      .then(function (result) {
+        if (result === null) {
           setMsg('#recv-status', 'مفيش نص بالكود ده. اتأكد من الحروف وجرّب تاني، أو خلّي الجهاز التاني يبعته من جديد.', true);
           return;
         }
-        if (!text) {
+        if (result.missing) {
+          var list = result.missing.map(function (x) { return nf.format(x); }).join('، ');
+          setMsg('#recv-status', 'ناقص الجزء ' + list + ' من ' + nf.format(result.total) +
+            '. دوس «هات النص» تاني بعد شوية.', true);
+          return;
+        }
+        if (!result.text) {
           setMsg('#recv-status', 'الكود ده وصله حاجة فاضية. جرّب تاني.', true);
           return;
         }
-        state.recvText = text;
-        $('#recv-text').value = text;
-        $('#recv-count').textContent = nf.format(Array.from(text).length) + ' حرف';
+        state.recvText = result.text;
+        $('#recv-text').value = result.text;
+        $('#recv-count').textContent = nf.format(Array.from(result.text).length) + ' حرف' +
+          (result.total > 1 ? ' · ' + nf.format(result.total) + ' جزء' : '');
         $('#recv-out').hidden = false;
         setMsg('#recv-status', 'وصل النص كامل.');
-        histAdd('in', text, code);
+        histAdd('in', result.text, code);
         if (navigator.vibrate) navigator.vibrate(60);
       })
       .catch(function () {
