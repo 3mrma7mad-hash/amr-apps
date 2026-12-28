@@ -64,7 +64,7 @@
     status.textContent = text;
     status.classList.toggle('error', isError);
   };
-  fetch('./bookmarklet.txt', {cache:'no-store'})
+  fetch('./bookmarklet.txt?v=2', {cache:'no-store'})
     .then((response) => {
       if (!response.ok) throw new Error('load');
       return response.text();
