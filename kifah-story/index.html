@@ -40,8 +40,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
 .topbar{position:fixed;top:0;right:0;left:0;z-index:40;
   display:flex;align-items:center;gap:12px;
   padding:10px var(--pad);border-bottom:1px solid rgba(42,48,44,.5);
-  background:linear-gradient(to bottom,rgba(14,16,15,.92),rgba(14,16,15,.55) 70%,transparent);
-  backdrop-filter:blur(6px)}
+  background:linear-gradient(to bottom,rgba(14,16,15,.96),rgba(14,16,15,.7) 70%,rgba(14,16,15,.25))}
 .brand{display:flex;align-items:center;gap:9px;font-family:'PlexAr',sans-serif;font-weight:600;
   font-size:13.5px;letter-spacing:.2px;white-space:nowrap;color:var(--ink)}
 .brand-mark{display:grid;place-items:center;width:26px;height:26px;border:1px solid var(--gold-dim);
@@ -305,6 +304,113 @@ body.video .scrim{background:
   .bgv .cut[src*="pectoral"]{max-height:44%;max-width:80%}
   .bgv .cutwrap{transform:translate3d(calc(var(--px,0)*1.6%),calc(var(--py,0)*1.8%),0)}
 }
+/* ================= cinematic scene — prototype (ch-3) ================= */
+.bgv.scene25{background:#07080a}
+.s4{position:absolute;inset:0;overflow:hidden;contain:paint}
+.s4-l{position:absolute;inset:0;will-change:transform}
+.s4-i{position:absolute;inset:0;background-repeat:no-repeat;background-position:50% 50%;background-size:cover;will-change:transform}
+.s4-plate{transform:translate3d(0,calc(var(--p,0) * -2.6%),0) scale(calc(1.015 + var(--p,0) * .022))}
+.s4-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;display:block;pointer-events:none}
+.s4.fit .s4-plate{inset:var(--tb,60px) 0 var(--bb,78px) 0;transform:none;scale:1}
+.s4.fit .s4-plate .s4-i{background-size:cover;background-position:50% 0%;animation:s4push 26s ease-in-out infinite alternate}
+@keyframes s4push{0%{transform:scale(1) translate3d(0,0,0)}100%{transform:scale(1.055) translate3d(-.7%,-.5%,0)}}
+@media (max-aspect-ratio:1/1){.s4.fit .s4-plate .s4-i{background-position:32% 30%}}
+.s4-plate .s4-i{background-image:var(--plate);filter:var(--grade,none);animation:s4drift 32s ease-in-out infinite alternate}
+.s4-fig{inset:var(--tb,60px) 0 var(--bb,78px) 0;transform:translate3d(0,calc(var(--p,0) * -.7%),0)}
+.s4-fig .s4-i{background-image:var(--fig);background-size:contain;background-position:50% 100%;background-repeat:no-repeat;transform-origin:50% 91%;animation:s4breathe 8.5s ease-in-out infinite}
+@keyframes s4drift{0%{transform:scale(1.035) translate3d(0,0,0)}100%{transform:scale(1.085) translate3d(-.7%,-.9%,0)}}
+@keyframes s4breathe{0%,100%{transform:scale(1) translate3d(0,0,0)}
+  25%{transform:scale(1.008) translate3d(.11%,-.17%,0)}
+  50%{transform:scale(1.012) translate3d(0,-.29%,0)}
+  75%{transform:scale(1.006) translate3d(-.09%,-.15%,0)}}
+
+.s4-light{position:absolute;inset:-12%;pointer-events:none;will-change:transform,opacity;
+  background:
+    radial-gradient(22% 26% at var(--lx,11%) var(--ly,46%),rgba(var(--accent,255,186,104),.26),transparent 72%),
+    radial-gradient(38% 42% at calc(var(--lx,11%) + 16%) calc(var(--ly,46%) - 13%),rgba(var(--accent,255,214,150),.3),rgba(var(--accent,255,196,120),.1) 45%,transparent 70%);
+  animation:s4light 15s ease-in-out infinite alternate}
+.lt-l{--lx:11%;--ly:46%}.lt-r{--lx:84%;--ly:44%}.lt-c{--lx:50%;--ly:26%}.lt-b{--lx:50%;--ly:82%}
+@keyframes s4light{0%{transform:translate3d(0,0,0) scale(1);opacity:.42}100%{transform:translate3d(1.4%,-1.6%,0) scale(1.07);opacity:.78}}
+.s4-smoke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.s4-grain{position:absolute;inset:-4%;opacity:.055;pointer-events:none;will-change:transform;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:s4grain 1.1s steps(3) infinite}
+@keyframes s4grain{0%{transform:translate3d(0,0,0)}33%{transform:translate3d(-2%,1.5%,0)}66%{transform:translate3d(1.5%,-1%,0)}100%{transform:translate3d(0,0,0)}}
+.s4-shade{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to left,rgba(7,8,9,.94) 0%,rgba(7,8,9,.84) 24%,rgba(7,8,9,.34) 48%,rgba(7,8,9,.02) 64%),
+    radial-gradient(125% 100% at 50% 44%,transparent 40%,rgba(5,6,7,.62) 100%)}
+@media (max-aspect-ratio:1/1){
+  .s4-plate .s4-i{background-image:var(--plate-tall,var(--plate))}
+  .s4-fig .s4-i{background-image:var(--fig-tall,var(--fig))}
+  .s4-shade{background:
+    linear-gradient(to top,rgba(7,8,9,.975) 0%,rgba(7,8,9,.94) 26%,rgba(7,8,9,.78) 40%,rgba(7,8,9,.44) 56%,rgba(7,8,9,.12) 72%,rgba(7,8,9,0) 84%),
+    radial-gradient(130% 85% at 50% 34%,transparent 42%,rgba(5,6,7,.5) 100%)}
+  .sec.scene-sec{align-items:flex-end;padding-top:10vh;padding-bottom:9vh}
+  .scene-sec .copy{text-shadow:0 1px 18px rgba(4,5,6,.55)}
+  .s4-light{background:radial-gradient(46% 30% at 26% 22%,rgba(255,216,152,.26),transparent 70%)}
+}
+/* ---- per-section event motion ---- */
+.s4-ev{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.s4-ev::before,.s4-ev::after{content:'';position:absolute}
+.ev-century .s4-ev::before{top:0;bottom:0;width:38%;left:-42%;
+  background:linear-gradient(90deg,transparent,rgba(var(--accent),.07) 45%,rgba(var(--accent),.13) 55%,transparent);
+  animation:evSweep 26s linear infinite}
+.ev-century .s4-ev::after{right:7%;top:16%;bottom:16%;width:1px;
+  background:linear-gradient(to bottom,transparent,rgba(200,161,91,.6),transparent);animation:evRule 9s ease-in-out infinite}
+@keyframes evSweep{0%{transform:translateX(0)}100%{transform:translateX(330%)}}
+@keyframes evRule{0%,100%{opacity:.12;transform:scaleY(.86)}50%{opacity:.5;transform:scaleY(1)}}
+.ev-name .s4-ev::before{inset:-20% -40%;
+  background:linear-gradient(90deg,transparent 32%,rgba(255,240,208,.1) 48%,rgba(255,240,208,.16) 54%,transparent 68%);
+  animation:evRake 17s ease-in-out infinite}
+@keyframes evRake{0%{transform:translateX(-34%) skewX(-13deg)}100%{transform:translateX(34%) skewX(-13deg)}}
+.ev-impact .s4-ev::before{inset:0;opacity:0;
+  background:radial-gradient(58% 48% at 50% 36%,rgba(255,132,74,.26),transparent 70%);
+  animation:evFlash 11s ease-out infinite}
+@keyframes evFlash{0%,84%{opacity:0}87%{opacity:.85}93%{opacity:0}100%{opacity:0}}
+.ev-impact .s4{animation:evShake 9s ease-in-out infinite}
+@keyframes evShake{0%,91%,100%{transform:translate3d(0,0,0)}92.5%{transform:translate3d(-.28%,.2%,0)}
+  94%{transform:translate3d(.24%,-.16%,0)}95.5%{transform:translate3d(-.12%,.1%,0)}97%{transform:translate3d(0,0,0)}}
+.ev-court .s4-ev::before{top:-8%;bottom:-8%;left:50%;width:30%;transform-origin:50% 0;
+  background:linear-gradient(to bottom,rgba(var(--accent),.16),rgba(var(--accent),.03) 62%,transparent);
+  animation:evShaft 14s ease-in-out infinite alternate}
+@keyframes evShaft{0%{opacity:.4;transform:scaleY(.94) translateX(0)}100%{opacity:.85;transform:scaleY(1.05) translateX(-2.5%)}}
+.ev-siege .s4-ev::before{inset:-24% -70%;
+  background:repeating-linear-gradient(96deg,rgba(232,206,158,.05) 0 2px,transparent 2px 28px);
+  animation:evStreak 5.5s linear infinite}
+@keyframes evStreak{0%{transform:translateX(0)}100%{transform:translateX(-28px)}}
+.ev-siege .s4-ev::after{left:0;right:0;top:54%;height:1px;transform-origin:100% 50%;
+  background:linear-gradient(90deg,transparent,rgba(var(--accent),.75),transparent);
+  animation:evCut 12s ease-in-out infinite}
+@keyframes evCut{0%{transform:scaleX(1);opacity:.75}34%{transform:scaleX(0);opacity:.9}35%,86%{transform:scaleX(0);opacity:0}100%{transform:scaleX(1);opacity:0}}
+.ev-balance .s4-ev::before{inset:0;background:radial-gradient(42% 52% at 20% 46%,rgba(255,190,120,.18),transparent 72%);
+  animation:evBalA 18s ease-in-out infinite alternate}
+.ev-balance .s4-ev::after{inset:0;background:radial-gradient(42% 52% at 80% 46%,rgba(150,190,235,.15),transparent 72%);
+  animation:evBalB 18s ease-in-out infinite alternate}
+@keyframes evBalA{0%{opacity:.22}100%{opacity:.92}}
+@keyframes evBalB{0%{opacity:.92}100%{opacity:.22}}
+.ev-dawn .s4-ev::before{inset:0;background:linear-gradient(to top,rgba(var(--accent),.2),rgba(var(--accent),.05) 30%,transparent 52%);
+  animation:evDawn 16s ease-in-out infinite alternate}
+@keyframes evDawn{0%{opacity:.35;transform:translateY(4%)}100%{opacity:.95;transform:translateY(-2%)}}
+.ev-dawn .s4-ev::after{top:0;bottom:0;left:50%;width:2px;margin-left:-1px;
+  background:linear-gradient(to bottom,transparent,rgba(0,0,0,.6),transparent);animation:evSeam 16s ease-in-out infinite alternate}
+@keyframes evSeam{0%{opacity:.5}100%{opacity:0}}
+/* text reveal */
+.scene-sec .copy>*{opacity:0;transform:translateY(20px);
+  transition:opacity .95s cubic-bezier(.2,.7,.2,1),transform .95s cubic-bezier(.2,.7,.2,1);
+  transition-delay:calc(var(--d,0) * 1ms)}
+.scene-sec.in .copy>*{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .s4,.s4 .s4-i,.s4-light,.s4-grain,.s4-ev,.s4-ev::before,.s4-ev::after{animation:none!important}
+  .s4-plate,.s4-fig{transform:none!important}
+  .scene-sec .copy>*{opacity:1!important;transform:none!important;transition:none!important}
+}
+/* preview marker */
+.pvchip{position:fixed;z-index:44;left:var(--pad);top:calc(var(--tb,64px) - 6px);
+  font-family:'PlexAr',sans-serif;font-size:10.5px;letter-spacing:.6px;color:var(--gold);
+  border:1px solid rgba(200,161,91,.35);background:rgba(10,12,11,.86);border-radius:100px;
+  padding:5px 11px;pointer-events:none}
+
 </style>
 </head>
 <body class="locked video">
@@ -312,6 +418,7 @@ body.video .scrim{background:
 <div class="scrim"></div>
 <div class="vignette"></div>
 <div class="hair"><i></i></div>
+<div class="pvchip">معاينة · مشهد المحور الثالث</div>
 
 <header class="topbar">
   <div class="brand"><span class="brand-mark">ك</span><span>كفاح طيبة<small>نسخة سردية · تجربة</small></span></div>
@@ -359,6 +466,19 @@ body.video .scrim{background:
 const $=(s,r)=>(r||document).querySelector(s);
 const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
 const SEC=window.__CONTENT__.sections;
+const LIVE='https://3mrma7mad-hash.github.io/amr-apps/kifah-story/';
+// ---- cinematic scenes: one entry per section. plate/figure paths are the drop-in slots. ----
+const SCENES={
+ 'ch-0':{plate:'assets/ch0-plate.jpg',vid:'s0.mp4',post:'s0.jpg',ev:'century',atmos:'dust',lt:'l',accent:'255,196,120',grade:'none'},
+ 'ch-1':{plate:'assets/ch1-plate.jpg',vid:'s1.mp4',post:'s1.jpg',ev:'name',atmos:'mote',lt:'l',accent:'255,222,168',grade:'none'},
+ 'ch-2':{plate:'assets/ch2-plate.jpg',vid:'s2.mp4',post:'s2.jpg',ev:'impact',atmos:'ash',lt:'c',accent:'255,150,96',grade:'none'},
+ 'ch-3':{plate:'assets/ch3-plate.jpg',vid:'s3.mp4',post:'s3.jpg',fit:1,ev:'breathe',atmos:'smoke',lt:'l',accent:'255,214,150',grade:'none'},
+ 'ch-4':{plate:'assets/ch4-plate.jpg',vid:'s4.mp4',post:'s4.jpg',ev:'court',atmos:'dust',lt:'r',accent:'255,206,140',grade:'none'},
+ 'ch-5':{plate:'assets/ch5-plate-b.jpg',vid:'s5.mp4',post:'s5.jpg',fit:1,ev:'siege',atmos:'sand',lt:'l',accent:'255,186,104',grade:'none'},
+ 'ch-6':{plate:'assets/ch6-plate.jpg',vid:'s6.mp4',post:'s6.jpg',ev:'balance',atmos:'mote',lt:'c',accent:'210,220,240',grade:'none'},
+ 'ch-7':{plate:'assets/ch7-plate.jpg',vid:'s7.mp4',post:'s7.jpg',ev:'dawn',atmos:'ember',lt:'b',accent:'255,178,96',grade:'none'}
+};
+const SCENE_IDS=Object.fromEntries(Object.keys(SCENES).map(k=>[k,1]));const sceneWraps=[];const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function el(t,c,h){const n=document.createElement(t); if(c)n.className=c; if(h!=null)n.innerHTML=h; return n;}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function fullHTML(blocks){let h='';for(const b of blocks){
@@ -376,24 +496,41 @@ function buildSections(){
     // background layer (one per section, lazy)
     const bg=el('div','bgv'); bg.dataset.i=idx;
     let v=null;
-    if(s.hero25){
+    if(s.hero25&&!SCENES[s.id]){
       bg.classList.add('hero25');
       bg.innerHTML='<div class="h25-bg"></div><div class="h25-glow"></div>'
-        +'<div class="h25-fig"><img class="l cape" src="cape-w.webp" alt="">'
-        +'<img class="l body" src="body-w.webp" alt=""><img class="l blade" src="blade-w.webp" alt=""></div>'
+        +'<div class="h25-fig"><img class="l cape" src="'+LIVE+'cape-w.webp" alt="">'
+        +'<img class="l body" src="'+LIVE+'body-w.webp" alt=""><img class="l blade" src="'+LIVE+'blade-w.webp" alt=""></div>'
         +'<canvas class="h25-emb"></canvas><div class="h25-scrim"></div>'
         +'<div class="h25-key"></div><div class="h25-rim"></div><div class="h25-vig"></div>';
+    } else if(SCENES[s.id]){
+      const S=SCENES[s.id];
+      bg.classList.add('scene25'); bg.dataset.idx=idx;
+      const st='--plate:url('+S.plate+');--accent:'+S.accent
+        +(S.plateTall?';--plate-tall:url('+S.plateTall+')':'')
+        +(S.fig?';--fig:url('+S.fig+')':'')+(S.figTall?';--fig-tall:url('+S.figTall+')':'')
+        +(S.grade?';--grade:'+S.grade:'');
+      bg.innerHTML='<div class="s4 ev-'+S.ev+(S.fit?' fit':'')+'" data-atmos="'+S.atmos+'" data-accent="'+S.accent+'" style="'+st+'">'
+        +'<div class="s4-l s4-plate"><div class="s4-i"></div>'
+        +(S.vid?'<video class="s4-v" muted playsinline loop preload="none" poster="'+S.post+'" data-src="'+S.vid+'"></video>':'')
+        +'</div>'
+        +(S.fig?'<div class="s4-l s4-fig"><div class="s4-i"></div></div>':'')
+        +'<canvas class="s4-smoke"></canvas>'
+        +'<div class="s4-light lt-'+S.lt+'"></div><div class="s4-ev"></div>'
+        +'<div class="s4-grain"></div><div class="s4-shade"></div>'
+        +'</div>';
+      sceneWraps.push({wrap:bg,idx:idx});
     } else {
       bg.appendChild(el('div','bg-grad'));
       if(s.cut){
         const cw=el('div','cutwrap');
-        const im=document.createElement('img'); im.className='cut'; im.src=s.cut; im.alt=''; im.draggable=false;
+        const im=document.createElement('img'); im.className='cut'; im.src=LIVE+s.cut; im.alt=''; im.draggable=false;
         cw.appendChild(im); bg.appendChild(cw);
       } else {
         v=document.createElement('video');
         v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('playsinline','');
-        v.preload='none'; v.poster=s.poster||'';
-        v.dataset.src=s.video||'';
+        v.preload='none'; v.poster=s.poster?LIVE+s.poster:'';
+        v.dataset.src=s.video?LIVE+s.video:'';
         v.classList.add('push');
         bg.appendChild(v);
       }
@@ -401,9 +538,9 @@ function buildSections(){
       if(s.glint) bg.appendChild(el('div','fx-glint'));
       bg.appendChild(el('div','fx-glow'));
     }
-    if(!s.hero25){ const cv=document.createElement('canvas'); cv.className='fx-dust'; bg.appendChild(cv); }
+    if(!s.hero25&&!SCENE_IDS[s.id]){ const cv=document.createElement('canvas'); cv.className='fx-dust'; bg.appendChild(cv); }
     document.body.insertBefore(bg,document.body.firstChild);
-    vids[idx]={wrap:bg,video:v,hero:!!s.hero25};
+    vids[idx]={wrap:bg,video:v,hero:!!s.hero25,scene:!!SCENE_IDS[s.id]};
 
     const sec=el('section','sec'); sec.id=s.id; sec.dataset.idx=idx;
     const c=el('div','copy');
@@ -482,6 +619,10 @@ function showVideo(i){
   vids.forEach((o,k)=>{
     const on=(k===i);
     o.wrap.classList.toggle('on',on);
+    if(o.scene){ o.wrap.classList.toggle('live',on);
+      const v=o.wrap.querySelector('.s4-v');
+      if(v){ if(on){ if(!v.getAttribute('src')&&v.dataset.src){ v.src=v.dataset.src; v.load(); } const p=v.play(); if(p&&p.catch)p.catch(()=>{}); } else { try{ v.pause(); }catch(e){} } }
+      if(on){ sceneAtmos(o.wrap); } else { sceneStop(o.wrap); } return; }
     if(o.hero){ o.wrap.classList.toggle('live',on); if(on)heroEmbers(o.wrap); return; }
     if(on) dust(o.wrap);
     if(!o.video) return;
@@ -497,8 +638,20 @@ function showVideo(i){
 }
 
 // ---------- scroll ----------
-let secs=[],tops=[],active=-1;
-function measure(){ secs=$$('.sec'); tops=secs.map(s=>s.getBoundingClientRect().top+window.scrollY); }
+let secs=[],tops=[],heights=[],active=-1;
+function measure(){ secs=$$('.sec'); tops=secs.map(s=>s.getBoundingClientRect().top+window.scrollY); heights=secs.map(s=>s.offsetHeight);
+  const tb=$('.topbar'), pl=$('#player'), rl=$('#rail');
+  const tv=tb?tb.getBoundingClientRect().height:0;
+  const bv=(pl&&getComputedStyle(pl).display!=='none')?pl.getBoundingClientRect().height:0;
+  const rv=(rl&&getComputedStyle(rl).display!=='none')?rl.getBoundingClientRect().width:0;
+  const rt=document.documentElement.style;
+  const vh2=window.innerHeight||800;
+  const gapT=Math.max(30,Math.round(vh2*0.065));
+  const gapB=Math.max(22,Math.round(vh2*0.035));
+  rt.setProperty('--tb',Math.round(tv+gapT)+'px');
+  rt.setProperty('--bb',Math.round(bv+gapB)+'px');
+  rt.setProperty('--rr',Math.round(rv+8)+'px');
+}
 function onScroll(){
   const y=window.scrollY,vh=window.innerHeight;
   const doc=document.documentElement.scrollHeight-vh;
@@ -512,6 +665,11 @@ function onScroll(){
     cw.style.setProperty('--py',pr.toFixed(3));
     cw.style.setProperty('--px',(pr*0.4).toFixed(3));
   });
+  for(let q=0;q<sceneWraps.length;q++){
+    const o=sceneWraps[q], t=tops[o.idx]||0, h=heights[o.idx]||vh;
+    const pr=Math.max(-1,Math.min(1,((y+vh*0.5)-(t+h*0.5))/(vh*0.85)));
+    o.wrap.style.setProperty('--p',pr.toFixed(3));
+  }
   const mid=y+vh*0.52;
   let i=0; for(let k=0;k<tops.length;k++){ if(tops[k]<=mid)i=k; }
   if(i!==active){ active=i; $$('.dot').forEach(d=>d.classList.toggle('on',+d.dataset.i===i)); showVideo(i); playIdx(i); }
@@ -519,8 +677,22 @@ function onScroll(){
 }
 function jumpTo(i){ window.scrollTo(0,(tops[i]||0)+window.innerHeight*0.05); onScroll(); }
 
+function setupReveal(){
+  if(!('IntersectionObserver' in window)) return;
+  const targets=$$('.sec').filter(s=>SCENE_IDS[s.id]);
+  if(!targets.length) return;
+  targets.forEach(sec=>{
+    const kids=Array.from(sec.querySelector('.copy').children);
+    kids.forEach((k,i)=>k.style.setProperty('--d',String(i*85)));
+    sec.classList.add('scene-sec');
+  });
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting));
+  },{threshold:0.16,rootMargin:'0px 0px -6% 0px'});
+  targets.forEach(t=>io.observe(t));
+}
 function boot(){
-  buildSections(); initAudio(); measure(); onScroll();
+  buildSections(); initAudio(); measure(); onScroll(); setupReveal();
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',()=>{measure();onScroll();});
   $('#go').addEventListener('click',()=>{
@@ -572,6 +744,73 @@ function heroEmbers(wrap){
   }
   if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame();
 }
+
+// ---------- atmosphere for the cinematic scenes ----------
+const AT={
+ smoke:{n:18,m:24,r:[46,96],vy:[.06,.23],vd:[.22,.72],up:1,st:1,al:[.028,.08]},
+ dust :{n:10,m:20,r:[52,110],vy:[.04,.14],vd:[.14,.5],up:1,st:1,al:[.022,.06]},
+ mote :{n:8, m:26,r:[30,70], vy:[.03,.10],vd:[.10,.34],up:1,st:1,al:[.03,.07]},
+ ash  :{n:12,m:22,r:[40,90], vy:[.05,.16],vd:[.16,.44],up:0,st:1,al:[.03,.07]},
+ sand :{n:10,m:26,r:[60,120],vy:[.10,.26],vd:[.5,1.1], up:0,st:3.4,al:[.02,.05]},
+ ember:{n:8, m:22,r:[26,60], vy:[.08,.26],vd:[.3,.8], up:1,st:1,al:[.035,.09]}
+};
+function sceneAtmos(wrap){
+  const c=wrap.querySelector('.s4-smoke'); if(!c) return;
+  if(c._on) return; c._on=1;
+  const box=wrap.querySelector('.s4');
+  const kind=(box&&box.dataset.atmos)||'smoke';
+  const acc=(box&&box.dataset.accent)||'255,214,150';
+  const cfg=AT[kind]||AT.smoke;
+  const ctx=c.getContext('2d');
+  const dpr=Math.min(1,(window.devicePixelRatio||1))*(window.innerWidth>820?0.8:0.85);
+  function size(){ c.width=Math.round(c.clientWidth*dpr); c.height=Math.round(c.clientHeight*dpr); }
+  if(!c._sized){ size(); window.addEventListener('resize',size); c._sized=1; }
+  if(!c._sp){
+    const sp=document.createElement('canvas'); sp.width=sp.height=128;
+    const sx=sp.getContext('2d'); const g=sx.createRadialGradient(64,64,0,64,64,64);
+    g.addColorStop(0,'rgba('+acc+',1)'); g.addColorStop(.42,'rgba('+acc+',.5)');
+    g.addColorStop(1,'rgba('+acc+',0)');
+    sx.fillStyle=g; sx.fillRect(0,0,128,128); c._sp=sp;
+    const dp=document.createElement('canvas'); dp.width=dp.height=24;
+    const dx=dp.getContext('2d'); const dg=dx.createRadialGradient(12,12,0,12,12,12);
+    dg.addColorStop(0,'rgba(255,236,200,1)'); dg.addColorStop(1,'rgba(255,204,138,0)');
+    dx.fillStyle=dg; dx.fillRect(0,0,24,24); c._dp=dp;
+  }
+  const sp=c._sp, dp=c._dp;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const mk=(init)=>({x:Math.random()*c.width, y:init?Math.random()*c.height:(cfg.up?c.height+70*dpr:-70*dpr),
+    r:rnd(cfg.r[0],cfg.r[1])*(c.clientWidth<700?.72:1), vy:rnd(cfg.vy[0],cfg.vy[1])*dpr,
+    vx:rnd(.02,.13)*dpr, a:rnd(cfg.al[0],cfg.al[1]), ph:Math.random()*6.28, sp:rnd(.004,.016),
+    life:0, max:820+Math.random()*1500});
+  const mkD=(init)=>({x:Math.random()*c.width, y:init?Math.random()*c.height:(cfg.up?c.height+20*dpr:-20*dpr),
+    r:rnd(1.1,3.4)*dpr, vy:rnd(cfg.vd[0],cfg.vd[1])*dpr, vx:rnd(-.1,.3)*dpr,
+    a:rnd(.10,.3), ph:Math.random()*6.28, sp:rnd(.01,.04), life:0, max:420+Math.random()*700});
+  if(!c._P){ c._P=[]; for(let i=0;i<cfg.n;i++) c._P.push(mk(true));
+             c._D=[]; for(let i=0;i<cfg.m;i++) c._D.push(mkD(true)); }
+  const P=c._P, D=c._D, dir=cfg.up?1:-1, st=cfg.st;
+  function frame(){
+    if(!c._on) return;
+    ctx.clearRect(0,0,c.width,c.height);
+    for(let i=0;i<P.length;i++){
+      const p=P[i]; p.life++; p.ph+=p.sp; p.x+=p.vx+Math.sin(p.ph)*.07*dpr; p.y-=dir*p.vy;
+      if((dir>0&&p.y<-p.r)||(dir<0&&p.y>c.height+p.r)||p.x>c.width+p.r||p.life>p.max){ P[i]=mk(false); continue; }
+      const fade=Math.min(1,p.life/140)*Math.min(1,(p.max-p.life)/240);
+      ctx.globalAlpha=p.a*fade;
+      ctx.drawImage(sp,p.x-p.r*st,p.y-p.r,p.r*2*st,p.r*2);
+    }
+    for(let i=0;i<D.length;i++){
+      const p=D[i]; p.life++; p.ph+=p.sp; p.x+=p.vx*(kind==='sand'?3.2:1)+Math.sin(p.ph)*.26*dpr; p.y-=dir*p.vy;
+      if((dir>0&&p.y<-14*dpr)||(dir<0&&p.y>c.height+14*dpr)||p.life>p.max){ D[i]=mkD(false); continue; }
+      const fade=Math.min(1,p.life/60)*Math.min(1,(p.max-p.life)/120);
+      ctx.globalAlpha=p.a*fade*(.6+.4*Math.sin(p.ph*2.6));
+      ctx.drawImage(dp,p.x-p.r*2,p.y-p.r*2,p.r*4,p.r*4);
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(frame);
+  }
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) frame();
+}
+function sceneStop(wrap){ const c=wrap.querySelector('.s4-smoke'); if(c) c._on=0; }
 
 // ---------- dust / embers for every section ----------
 function dust(wrap){
