@@ -469,13 +469,13 @@ const SEC=window.__CONTENT__.sections;
 const LIVE='https://3mrma7mad-hash.github.io/amr-apps/kifah-story/';
 // ---- cinematic scenes: one entry per section. plate/figure paths are the drop-in slots. ----
 const SCENES={
- 'ch-0':{plate:'assets/ch0-plate.jpg',ev:'century',atmos:'dust',lt:'l',accent:'255,196,120',grade:'none'},
+ 'ch-0':{plate:'assets/ch0-plate.jpg',vid:'s0.mp4',post:'s0.jpg',ev:'century',atmos:'dust',lt:'l',accent:'255,196,120',grade:'none'},
  'ch-1':{plate:'assets/ch1-plate.jpg',vid:'s1.mp4',post:'s1.jpg',ev:'name',atmos:'mote',lt:'l',accent:'255,222,168',grade:'none'},
  'ch-2':{plate:'assets/ch2-plate.jpg',vid:'s2.mp4',post:'s2.jpg',ev:'impact',atmos:'ash',lt:'c',accent:'255,150,96',grade:'none'},
  'ch-3':{plate:'assets/ch3-plate.jpg',vid:'s3.mp4',post:'s3.jpg',fit:1,ev:'breathe',atmos:'smoke',lt:'l',accent:'255,214,150',grade:'none'},
  'ch-4':{plate:'assets/ch4-plate.jpg',ev:'court',atmos:'dust',lt:'r',accent:'255,206,140',grade:'none'},
  'ch-5':{plate:'assets/ch5-plate-b.jpg',vid:'s5.mp4',post:'s5.jpg',fit:1,ev:'siege',atmos:'sand',lt:'l',accent:'255,186,104',grade:'none'},
- 'ch-6':{plate:'assets/ch6-plate.jpg',ev:'balance',atmos:'mote',lt:'c',accent:'210,220,240',grade:'none'},
+ 'ch-6':{plate:'assets/ch6-plate.jpg',vid:'s6.mp4',post:'s6.jpg',ev:'balance',atmos:'mote',lt:'c',accent:'210,220,240',grade:'none'},
  'ch-7':{plate:'assets/ch7-plate.jpg',ev:'dawn',atmos:'ember',lt:'b',accent:'255,178,96',grade:'none'}
 };
 const SCENE_IDS=Object.fromEntries(Object.keys(SCENES).map(k=>[k,1]));const sceneWraps=[];const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
