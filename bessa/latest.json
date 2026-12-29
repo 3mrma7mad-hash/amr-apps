@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.29.6",
+  "version": "2026.12.29.7",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "42ad1e06fb700ceaa3e4766ae011f67a493a5209562fd639d4a05267664e9a91",
-  "notes": "روليت: LID→رقم + أسماء جهات الاتصال + كاش"
+  "sha256": "78e02d07785f0d171c8a6f8f7afffbc6d59a7679d16a060bde62b09a63cf866f",
+  "notes": "روليت: منشن حقيقي لاسم الفايز + إزالة قراءة جهات الاتصال"
 }
