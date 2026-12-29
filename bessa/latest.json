@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.29.3",
+  "version": "2026.12.29.4",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "df16882a9c682cd5f972180689c365dbe907b6ebbc6f2fbb2104c36ba7fdcd9d",
-  "notes": "تحديث ذاتي + بادئة * + إصلاح صياغة الروليت"
+  "sha256": "413a306c0eb3e7aa637b4440a19539bb33172e3a16b1af146f7205bdb404d8ca",
+  "notes": "قالب ترحيب عام من الموقع + التخصيص المحلي بيكسب"
 }
