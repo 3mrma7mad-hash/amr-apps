@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.29.5",
+  "version": "2026.12.29.6",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "00c0dfba0488e85ff0aa25bb62aa771467695c8910ab675b10f060fa717c6fa8",
-  "notes": "إصلاح قفل الجلسة: كشف العملية الحقيقية والتحديث قبل القفل"
+  "sha256": "42ad1e06fb700ceaa3e4766ae011f67a493a5209562fd639d4a05267664e9a91",
+  "notes": "روليت: LID→رقم + أسماء جهات الاتصال + كاش"
 }
