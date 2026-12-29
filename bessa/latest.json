@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.29.4",
+  "version": "2026.12.29.5",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "413a306c0eb3e7aa637b4440a19539bb33172e3a16b1af146f7205bdb404d8ca",
-  "notes": "قالب ترحيب عام من الموقع + التخصيص المحلي بيكسب"
+  "sha256": "00c0dfba0488e85ff0aa25bb62aa771467695c8910ab675b10f060fa717c6fa8",
+  "notes": "إصلاح قفل الجلسة: كشف العملية الحقيقية والتحديث قبل القفل"
 }
