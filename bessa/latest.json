@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.34",
+  "version": "2026.12.30.35",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "49fc9ffb76ed96ab6577a75905891a595b5247b4dca986b2a786eca70d5bdd3d",
-  "notes": "حدود الكلام مع الناس بقت ١٠٠ رد في اليوم و٤٠ لكل شخص، و٣ في الدقيقة زي ما هي ضد الفلود. أمر جديد .ناس حد <رقم> يغيّر الحد اليومي من غير تحديث، ومن غير رقم بيطبع الحدود الحالية. السقف الصلب ٢٠٠ في اليوم لأن الرقم على عميل غير رسمي.",
-  "sig": "oxRiLp5YjLnxP0gwKYewIoERKOSR+XGexcVdblVfZbQboEj0ilPjWnXh3FWzI+60xBt1BgMQ4yIYpI/FqJxxDQ=="
+  "sha256": "90a3e28a4838f160fc16ef3fa38601a58c2335f1abc97c2b8454b7d1d5444cb7",
+  "notes": "مفتاح تاني اختياري للكلام مع الناس (TALK_API_KEY في .env) عشان حصة كلام الناس تبقى على مفتاح وحصتك انت على مفتاحك؛ لو مش متظبط بيرجع لمفتاحك زي الأول. وكمان لما جوجل ترد 429 البوت بقى يقرا حد الحصة الحقيقي من ردها ويكتبه في اللوج ويوريه ليك، بدل ما يقول «مشغول» بس.",
+  "sig": "ZFV9obuDWy1oaaW4EEbBexxXc+0DxwNp53C67d9ngjrL48gDTDa1COP6YHLxzOWFGDgUYdRl4IFf7Q8DMxd5CQ=="
 }
