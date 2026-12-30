@@ -93,9 +93,9 @@ if [ -f "$ENV_FILE" ]; then
   say "• $ENV_FILE زي ما هو."
 else
   step "إعدادات أول مرة"
-  say "اكتب رقم واتساب اللي البوت هيشتغل عليه (بصيغة دولية من غير +، مثال 201234567890):"
+  say "اكتب رقم واتساب اللي البوت هيشتغل عليه (بصيغة دولية من غير +، مثال 201000000000):"
   PHONE="$(ask '> ' | tr -cd '0-9')"
-  [ "${#PHONE}" -ge 8 ] || die "الرقم مش صح. لازم أرقام بس بصيغة دولية (مثال 201234567890)."
+  [ "${#PHONE}" -ge 8 ] || die "الرقم مش صح. لازم أرقام بس بصيغة دولية (مثال 201000000000)."
 
   say "اسم البوت اللي هيظهر في الردود (Enter = بسه):"
   BOT_NAME_INPUT="$(ask '> ')"
@@ -125,6 +125,13 @@ DOWNLOAD_MAX_MB=64
 SELF_UPDATE=on
 PORT=8080
 OWNER_ONLY=true
+# الموديل: المفتاح مايتكتبش هنا — بيتحط بأمر bessa key set بعد التثبيت
+AI_MODEL=gemini-2.5-flash
+AI_DAILY_LIMIT=180
+AI_MAX_CHARS=700
+TASK_MAX_STEPS=12
+TASK_MAX_MINUTES=5
+DANGER_WINDOW_MINUTES=60
 EOF
   say "• الإعدادات اتكتبت في $ENV_FILE"
 fi
