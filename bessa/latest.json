@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.30.6",
+  "version": "2026.12.30.7",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "bd0bad019e41c7c589bcf277dc7d0fcdce70a2ae5579ab1eff8fb7b55772d2ac",
-  "notes": "إيقاف وتشغيل بكلمة واحدة: bessa stop / start / status / log — العلامة PAUSED بتفضل بعد ريستارت الموبايل، وأمر bessa بيتثبت مع التثبيت"
+  "sha256": "a9c998ed131a53a131c8a2518e25c6c7f16cfebd64599f59316acd5a27298885",
+  "notes": "سكوت من واتساب: .ايقاف و .ارجع (لصاحب البوت) — البوت بيفضل متصل ومايردش على أي حاجة، والحالة بتفضل بعد الريستارت"
 }
