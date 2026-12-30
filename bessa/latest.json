@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.25",
+  "version": "2026.12.30.26",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "9fc060fa312f794851b0b3f12f1c53730ef60bcb5aec81c09c2d7e71329f5e40",
-  "notes": "تنضيف هويات: مفيش أي رقم حقيقي ولا LID ولا اسم في الكود ولا في ملف الإعدادات المثال — الأرقام كلها من الإعدادات على الجهاز بس",
-  "sig": "vJ4rbxBeWHJkBr3VXrnLwXqZ7s5vuPvRpHznRn0pGffBwSma2blq/RzJaxaI8ZcMVZ8bZibqk3gD5Ji9WGLOCg=="
+  "sha256": "62a6c8b6c269d5068d096f62f72810545e6851c07c95d6ba08f118453a33ebfe",
+  "notes": "إصلاح الموديل: البوت وbessa key test بيجيبوا قائمة الموديلات المتاحة للمفتاح ويختاروا واحد شغال بدل رقم موديل مثبّت في الكود",
+  "sig": "xNQ7jKA8NKi2Sc9wORHxPeMITxpd7oUnFev4iqdZVAKHxj4pMDju18J7UVGJ5ZdOWb3bmK4eND97mQTUhq4ABw=="
 }
