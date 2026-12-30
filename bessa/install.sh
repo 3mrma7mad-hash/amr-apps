@@ -99,6 +99,8 @@ else
 
   say "اسم البوت اللي هيظهر في الردود (Enter = بسه):"
   BOT_NAME_INPUT="$(ask '> ')"
+  # تنضيف الاسم قبل ما يتكتب: مفيش $ ولا ` ولا \\ ولا سطر جديد (الملف بيتكتب بـheredoc)
+  BOT_NAME_INPUT="$(printf '%s' "$BOT_NAME_INPUT" | tr -d '$`\\"\r' | cut -c1-40)"
   [ -n "$BOT_NAME_INPUT" ] || BOT_NAME_INPUT="بسه"
 
   SESSION_DIR="$HOME/bessa-data-$(printf '%s' "$PHONE" | tail -c 5)"
