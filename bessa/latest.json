@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.22",
+  "version": "2026.12.30.23",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "e7fce026763474d89d57f3c19278395bb39ed833cbcb3709f92d4b165b91392d",
-  "notes": "الأوامر الإدارية من جوه الجروب مابقاش ليها أي رسالة في الجروب: reaction ✅/❌ بس، والتفاصيل تروح في الخاص للمالك",
-  "sig": "9RKzdtalqQpMutPNLmDjjsNqDDY/58WiqKKcCJFYrTTB858Vwb3gcNuuPUT+gAmUXTGD+QuNbrEZZ6Ik5AKaDw=="
+  "sha256": "7d1165655a58f1307f0c680f834db8148b0031f8736bb2374358b9a50b311279",
+  "notes": "إصلاح مهم: البوت بقى يعرف المالك حتى لو رسالته جاية بـLID أو senderLid — بيقرا كل هويات الرسالة ويحوّل الـLID لرقمه الحقيقي",
+  "sig": "L5+nrkjgjOmnZwO1tQlVUMVmnCIGQRi3ybxBqTBpiqKX+XQRdGtyYey1acRGZDU3YzfvgoQu9h8QcuAr0Ae+AA=="
 }
