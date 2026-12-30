@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.30.4",
+  "version": "2026.12.30.5",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "b40774fef87271f0b55494ad23db6817fdc3b63add0ddf6d0516af6cfa0890a8",
-  "notes": "تنضيف تلقائي للقائمة المصرّح لها عند التشغيل: أي مدخل مش رقم دولي حقيقي بيتشال (سطر واحد في اللوج بالعدد، من غير قيم)"
+  "sha256": "6c774ffb867c71af38e48b209874d140f8b851f062b6c57ddb6bcf8ad25a7ce4",
+  "notes": "أوامر الإيقاف والتشغيل في الـREADME بقت على المسار الحقيقي (boot/bessa.sh مش boot-bessa.sh) + رسالة نهاية التثبيت"
 }
