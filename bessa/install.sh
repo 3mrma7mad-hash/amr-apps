@@ -76,8 +76,18 @@ if [ -f "$ENV_FILE" ]; then
   say "• عندك نسخة قديمة — هحدّث الكود وأسيب إعداداتك وجلستك زي ما هما."
 fi
 unzip -o -q "$TMP_DIR/bessa.zip" -d "$APP_DIR" || die "فك الضغط فشل."
+[ -f "$APP_DIR/package.json" ] || die "النسخة اللي نزلت مفيهاش package.json — النسخة على الموقع ناقصة، بلّغ اللي عمل البوت."
 
-# ---------- ٥) الإعدادات ----------
+# ---------- ٥) مكتبات البوت ----------
+step "بنثبّت مكتبات البوت (أول مرة ممكن تاخد كام دقيقة)"
+command -v npm >/dev/null 2>&1 || die "npm مش موجود. في Termux بييجي مع: pkg install -y nodejs"
+if [ "$TEST_MODE" != "1" ]; then
+  ( cd "$APP_DIR" && npm install --omit=optional --no-audit --no-fund ) \
+    || die "تثبيت المكتبات فشل. اتأكد إن النت شغال وجرب الأمر تاني — مش هيفقد أي حاجة، هيكمّل من مكانه."
+  [ -d "$APP_DIR/node_modules/baileys" ] || die "المكتبات اتثبتت بس baileys مش موجود — جرب تمسح $APP_DIR/node_modules وأعد الأمر."
+fi
+
+# ---------- ٦) الإعدادات ----------
 if [ -f "$ENV_FILE" ]; then
   step "الإعدادات موجودة — مش هلمسها"
   say "• $ENV_FILE زي ما هو."
@@ -117,13 +127,23 @@ EOF
   say "• الإعدادات اتكتبت في $ENV_FILE"
 fi
 
-# ---------- ٦) التشغيل التلقائي بعد الريستارت ----------
+# ---------- ٧) التشغيل التلقائي بعد الريستارت ----------
 step "بنظبّط التشغيل التلقائي"
 if [ -f "$APP_DIR/termux/boot-bessa.sh" ]; then
   mkdir -p "$HOME/.termux/boot"
   cp "$APP_DIR/termux/boot-bessa.sh" "$HOME/.termux/boot/bessa.sh"
   chmod +x "$HOME/.termux/boot/bessa.sh"
   say "• اتنسخ في ~/.termux/boot/bessa.sh"
+
+  # أمر bessa في $PREFIX/bin — ستَب صغير بينادي سكربت الريبو، فالتحديثات بتوصله
+  if [ -n "${PREFIX:-}" ] && [ -d "$PREFIX/bin" ]; then
+    cat > "$PREFIX/bin/bessa" <<'WRAP'
+#!/data/data/com.termux/files/usr/bin/bash
+exec bash "$HOME/bessa/termux/bessa-cli.sh" "$@"
+WRAP
+    chmod +x "$PREFIX/bin/bessa" 2>/dev/null || true
+    say "• أمر bessa اتثبت — اكتب: bessa help"
+  fi
 else
   say "⚠ ملف التشغيل التلقائي مش موجود في النسخة — كمّل عادي، والبوت هيشتغل يدوي."
 fi
@@ -133,10 +153,10 @@ say "  ١) نزّل تطبيق Termux:Boot من نفس مصدر Termux عندك 
 say "  ٢) افتح Termux:Boot مرة واحدة بالضغط على أيقونته."
 say "وفي إعدادات التليفون: اسمح لـTermux بالتشغيل التلقائي وشيله من توفير الطاقة."
 
-# ---------- ٧) التشغيل ----------
+# ---------- ٨) التشغيل ----------
 step "كل حاجة جاهزة"
 say "هيطلعلك كود ربط. افتح واتساب > الأجهزة المرتبطة > ربط جهاز > الربط برقم الهاتف واكتبه."
-say "لو حبيت تقف: اضغط Ctrl+C. وللتشغيل تاني: bash ~/bessa/termux/start-bessa.sh"
+say "للإيقاف: bessa stop   — وللتشغيل: bessa start   (bessa help يوريك الباقي)"
 say ""
 
 if [ "$TEST_MODE" = "1" ]; then

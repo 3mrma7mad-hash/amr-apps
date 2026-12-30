@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.30.5",
+  "version": "2026.12.30.6",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "6c774ffb867c71af38e48b209874d140f8b851f062b6c57ddb6bcf8ad25a7ce4",
-  "notes": "أوامر الإيقاف والتشغيل في الـREADME بقت على المسار الحقيقي (boot/bessa.sh مش boot-bessa.sh) + رسالة نهاية التثبيت"
+  "sha256": "bd0bad019e41c7c589bcf277dc7d0fcdce70a2ae5579ab1eff8fb7b55772d2ac",
+  "notes": "إيقاف وتشغيل بكلمة واحدة: bessa stop / start / status / log — العلامة PAUSED بتفضل بعد ريستارت الموبايل، وأمر bessa بيتثبت مع التثبيت"
 }
