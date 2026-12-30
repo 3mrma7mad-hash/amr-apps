@@ -322,6 +322,8 @@ export function start(CONFIG) {
       baseDist = Math.max(fitH, fitW) * (CONFIG.zoom ?? 1);
       dist = baseDist;
       targetY = pivot.position.y + modelHeight * 0.56;
+      camera.position.set(0, targetY + 0.18, dist);
+      camera.lookAt(0, targetY, 0);
 
       /* shadow + pool sized to the creature */
       const sw = Math.max(m.size.x, m.size.z) * scale * 1.5;
