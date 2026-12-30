@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.20",
+  "version": "2026.12.30.21",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "2af86c1cd87dbd989a29f2936b138c6ad45f52b3adbfeabc30ac0e67a659adf5",
-  "notes": "المكان الرسمي لمفتاح التوقيع بقى الريبو الخاص (keys/update-key.pem)، وkeys/ و*.pem ممنوعين من الزيب بـ.gitignore",
-  "sig": "W51+ncOBwF5G0/+qMXdYBclmCA2liO1+5/4sgyPCGeV5809ss+lX6aOFytOBT6xHuibA25/fzPwjkuXiXc2PDQ=="
+  "sha256": "373cfe3a19abdded774da9e90af81536e061a543f139b07872f073750ff70a8b",
+  "notes": "إصلاح مطابقة الأعضاء اللي بييجوا بـLID في .طرد/.ترقية/.تنزيل: خريطة LID↔رقم بتتحفظ، مطابقة آخر ٩ أرقام، وأمر .اعضاء جديد",
+  "sig": "eDjk4XCv9ueVvJlUtD9l3aYzx6barguCgqH2ohn2FiAno5DM9IIZYt4dVqR/vDvTqcA/cdmlIEK5LJ3b13vpBw=="
 }
