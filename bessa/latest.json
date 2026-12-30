@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.19",
+  "version": "2026.12.30.20",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "d382955e25a67fd2ddc7913fb766ecb474a9c93e436f021d83c7299106a96c42",
-  "notes": "توقيع التحديث (Ed25519): البوت بيرفض أي مانيفست من غير توقيع سليم أو بنسخة أقدم، ويكمل على النسخة الشغالة",
-  "sig": "S0JDbDEAqiLsWEG5/wlCRU8jYnFQi9O+CWyYJtMDZhWID6LXhBQbM5n2kjjESBbsd4PJ3vF4rfWgWU6Zb4+DCw=="
+  "sha256": "2af86c1cd87dbd989a29f2936b138c6ad45f52b3adbfeabc30ac0e67a659adf5",
+  "notes": "المكان الرسمي لمفتاح التوقيع بقى الريبو الخاص (keys/update-key.pem)، وkeys/ و*.pem ممنوعين من الزيب بـ.gitignore",
+  "sig": "W51+ncOBwF5G0/+qMXdYBclmCA2liO1+5/4sgyPCGeV5809ss+lX6aOFytOBT6xHuibA25/fzPwjkuXiXc2PDQ=="
 }
