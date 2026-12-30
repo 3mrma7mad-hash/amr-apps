@@ -1,6 +1,7 @@
 {
- "version": "2026.12.30.18",
- "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
- "sha256": "244ba90d03b76909c3c17365807f3bdac4d02ceda0ce0099ccb4068d993de2b4",
- "notes": "إعادة الاتصال: backoff تدريجي بسقف ٦٠ ثانية، سقف ١٥ محاولة، ووقف فورًا على 401/403/405/406 بدل اللف على الفاضي"
+  "version": "2026.12.30.19",
+  "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
+  "sha256": "d382955e25a67fd2ddc7913fb766ecb474a9c93e436f021d83c7299106a96c42",
+  "notes": "توقيع التحديث (Ed25519): البوت بيرفض أي مانيفست من غير توقيع سليم أو بنسخة أقدم، ويكمل على النسخة الشغالة",
+  "sig": "S0JDbDEAqiLsWEG5/wlCRU8jYnFQi9O+CWyYJtMDZhWID6LXhBQbM5n2kjjESBbsd4PJ3vF4rfWgWU6Zb4+DCw=="
 }
