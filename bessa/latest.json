@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.27",
+  "version": "2026.12.30.28",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "09f1788899d08f260e59206efe7f0a1fe70133070ce73a83c3db21b20c7661d2",
-  "notes": "اختيار الموديل بقى مظبوط: بيستبعد preview/tts/computer-use/gemma/embedding/image/veo/imagen، ويرتّب flash-latest ثم 2.5-flash ثم flash-lite-latest ثم pro-latest، ولو موديل رجّع 429 يجرب اللي بعده ويحفظ اللي اشتغل. أمر جديد .موديل يطبع الموديل الحالي ويثبّت واحد بيدك",
-  "sig": "+wmFn7wAlbcDhraTo+ntRioySExXVzs8Wi5LDVa1XXw2yEjpZ2kBcp6gSWzqy6PLIBErzR40Kh0DBZAOHBWkAQ=="
+  "sha256": "fdf833c50eed4b8e5167055b4719c0ec80b52485126b861d408f0ee93e618c1e",
+  "notes": "الموديل بقى gemini-3.5-flash-lite الأول (بديل 2.5-flash اللي اتشال للحسابات الجديدة)، وبعده أحدث موديلات flash المتاحة لحسابك. أي موديل المزوّد يقول إنه اتشال بيتسجّل وبيتخطى لوحده. أخطاء الموديل بقت تظهر بكود المزوّد ورسالته مش «اتأكد من النت»، ولو الشبكة فشلت البوت بيعيد المحاولة مرة، والمهلة بقت 45 ثانية. أمر جديد bessa key ask يوريك الخطأ الحقيقي، وbessa key test بيجرب لحد ٣ موديلات ويطبع سبب الرفض.",
+  "sig": "4XcQsZld0cdf+piXQg5cTAIgrf6oMbbKMdxIzdNG1FaE4IlQ1aRLeJ0HcqMB92iay0uVJyuwtDZxo1pOUEWkCw=="
 }
