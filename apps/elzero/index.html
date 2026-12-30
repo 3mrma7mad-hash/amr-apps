@@ -219,6 +219,12 @@ main { min-width: 0; }
 .t-mysql    { color: #a9c9c0; border-color: rgba(169,201,192,.32); background: rgba(169,201,192,.08); }
 .t-cpp      { color: #a3b8d8; border-color: rgba(163,184,216,.32); background: rgba(163,184,216,.08); }
 .t-python   { color: #d8cf9a; border-color: rgba(216,207,154,.32); background: rgba(216,207,154,.08); }
+.t-sass     { color: #d8a9c0; border-color: rgba(216,169,192,.32); background: rgba(216,169,192,.08); }
+.t-bootstrap{ color: #c3b0e0; border-color: rgba(195,176,224,.32); background: rgba(195,176,224,.08); }
+.t-react    { color: #8fd0d8; border-color: rgba(143,208,216,.32); background: rgba(143,208,216,.08); }
+.t-projects { color: #d9c48f; border-color: rgba(217,196,143,.32); background: rgba(217,196,143,.08); }
+.t-design   { color: #b0c0c8; border-color: rgba(176,192,200,.32); background: rgba(176,192,200,.08); }
+.t-short    { color: var(--muted-2); border-style: dashed; }
 
 .empty {
   display: none; text-align: center; padding: 60px 20px; color: var(--muted);
@@ -265,15 +271,15 @@ main { min-width: 0; }
       <kbd>/</kbd>
     </div>
   </div>
-  <div class="chips" id="chips"><button class="chip is-on" data-tag="all" type="button">الكل</button><button class="chip" data-tag="JS" type="button">JS</button><button class="chip" data-tag="ES6" type="button">ES6</button><button class="chip" data-tag="Git" type="button">Git</button><button class="chip" data-tag="Bash" type="button">Bash</button><button class="chip" data-tag="أساسيات" type="button">أساسيات</button><button class="chip" data-tag="Patterns" type="button">Patterns</button><button class="chip" data-tag="PHP" type="button">PHP</button><button class="chip" data-tag="C++" type="button">C++</button><button class="chip" data-tag="Python" type="button">Python</button><button class="chip" data-tag="MySQL" type="button">MySQL</button><button class="chip" data-tag="HTML" type="button">HTML</button><button class="chip" data-tag="CSS" type="button">CSS</button></div>
+  <div class="chips" id="chips"><button class="chip is-on" data-tag="all" type="button">الكل</button><button class="chip" data-tag="JS" type="button">JS</button><button class="chip" data-tag="ES6" type="button">ES6</button><button class="chip" data-tag="Git" type="button">Git</button><button class="chip" data-tag="Bash" type="button">Bash</button><button class="chip" data-tag="أساسيات" type="button">أساسيات</button><button class="chip" data-tag="Patterns" type="button">Patterns</button><button class="chip" data-tag="PHP" type="button">PHP</button><button class="chip" data-tag="C++" type="button">C++</button><button class="chip" data-tag="Python" type="button">Python</button><button class="chip" data-tag="MySQL" type="button">MySQL</button><button class="chip" data-tag="HTML" type="button">HTML</button><button class="chip" data-tag="CSS" type="button">CSS</button><button class="chip" data-tag="Bootstrap" type="button">Bootstrap</button><button class="chip" data-tag="Sass" type="button">Sass</button><button class="chip" data-tag="React" type="button">React</button><button class="chip" data-tag="مشاريع" type="button">مشاريع</button><button class="chip" data-tag="تصميم" type="button">تصميم</button></div>
 </header>
 
 <div class="wrap">
   <aside class="toc">
     <p class="toc-title">الأقسام</p>
-    <ul><li class="toc-grp"><a href="#grp-nader">مساهمة ندور<em>77</em></a><ul><li class="toc-sec"><a href="#sec-js"><span>JavaScript</span><em>30</em></a></li><li class="toc-sec"><a href="#sec-es6"><span>ECMAScript 6</span><em>15</em></a></li><li class="toc-sec"><a href="#sec-git"><span>Git</span><em>10</em></a></li><li class="toc-sec"><a href="#sec-bash"><span>Command Line / Bash</span><em>14</em></a></li><li class="toc-sec"><a href="#sec-pre"><span>ما قبل تعلم البرمجة</span><em>8</em></a></li></ul></li><li class="toc-grp"><a href="#grp-saif">مساهمة سيف<em>104</em></a><ul><li class="toc-sec"><a href="#sec-dp"><span>أنماط التصميم وتنظيم الكود</span><em>11</em></a></li><li class="toc-sec"><a href="#sec-oop"><span>OOP</span><em>23</em></a></li><li class="toc-sec"><a href="#sec-php"><span>PHP</span><em>14</em></a></li><li class="toc-sec"><a href="#sec-cpp"><span>C++</span><em>23</em></a></li><li class="toc-sec"><a href="#sec-python"><span>Python</span><em>24</em></a></li><li class="toc-sec"><a href="#sec-mysql"><span>MySQL</span><em>9</em></a></li></ul></li><li class="toc-grp"><a href="#grp-fares">مساهمة فارس<em>41</em></a><ul><li class="toc-sec"><a href="#sec-html"><span>HTML</span><em>19</em></a></li><li class="toc-sec"><a href="#sec-css"><span>CSS</span><em>22</em></a></li></ul></li></ul>
+    <ul><li class="toc-grp"><a href="#grp-nader">مساهمة ندور<em>77</em></a><ul><li class="toc-sec"><a href="#sec-js"><span>JavaScript</span><em>30</em></a></li><li class="toc-sec"><a href="#sec-es6"><span>ECMAScript 6</span><em>15</em></a></li><li class="toc-sec"><a href="#sec-git"><span>Git</span><em>10</em></a></li><li class="toc-sec"><a href="#sec-bash"><span>Command Line / Bash</span><em>14</em></a></li><li class="toc-sec"><a href="#sec-pre"><span>ما قبل تعلم البرمجة</span><em>8</em></a></li></ul></li><li class="toc-grp"><a href="#grp-saif">مساهمة سيف<em>104</em></a><ul><li class="toc-sec"><a href="#sec-dp"><span>أنماط التصميم وتنظيم الكود</span><em>11</em></a></li><li class="toc-sec"><a href="#sec-oop"><span>OOP</span><em>23</em></a></li><li class="toc-sec"><a href="#sec-php"><span>PHP</span><em>14</em></a></li><li class="toc-sec"><a href="#sec-cpp"><span>C++</span><em>23</em></a></li><li class="toc-sec"><a href="#sec-python"><span>Python</span><em>24</em></a></li><li class="toc-sec"><a href="#sec-mysql"><span>MySQL</span><em>9</em></a></li></ul></li><li class="toc-grp"><a href="#grp-fares">مساهمة فارس<em>99</em></a><ul><li class="toc-sec"><a href="#sec-html"><span>HTML</span><em>19</em></a></li><li class="toc-sec"><a href="#sec-css"><span>CSS</span><em>22</em></a></li><li class="toc-sec"><a href="#sec-bootstrap"><span>Bootstrap</span><em>5</em></a></li><li class="toc-sec"><a href="#sec-sass"><span>Sass</span><em>14</em></a></li><li class="toc-sec"><a href="#sec-react"><span>React</span><em>20</em></a></li><li class="toc-sec"><a href="#sec-projects"><span>مشاريع Front-End</span><em>19</em></a></li></ul></li><li class="toc-grp"><a href="#grp-design">ملاحظات تصميم من سيف<em>5</em></a><ul><li class="toc-sec"><a href="#sec-design"><span>ملاحظات تصميم</span><em>5</em></a></li></ul></li></ul>
     <div class="toc-meta">
-      <b id="visible-count">222 قاعدة</b><br>
+      <b id="visible-count">285 قاعدة</b><br>
       آخر مراجعة<br>30 ديسمبر 2026
     </div>
   </aside>
@@ -5502,9 +5508,9 @@ try {
     <section class="group" id="grp-fares">
       <header class="group-head">
         <h2>مساهمة فارس</h2>
-        <span class="group-count">41 قاعدة</span>
+        <span class="group-count">99 قاعدة</span>
         <p class="group-tagline">HTML وCSS من المادة المكتوبة على elzero.org.</p>
-        <p class="group-note">١٢ درس HTML و٢٩ درس CSS مكتوبين على الموقع. مفيش تغطية مكتوبة لـ forms وFlexbox وGrid وmedia queries، فاتسابوا بره عن قصد.</p><p class="group-note">Bootstrap/Sass وReact ومشاريع الـFront-End لسه جايين.</p>
+        <p class="group-note">١٢ درس HTML و٢٩ درس CSS مكتوبين على الموقع. مفيش تغطية مكتوبة لـ forms وFlexbox وGrid وmedia queries، فاتسابوا بره عن قصد.</p><p class="group-note">قواعد Sass مبنية على عناوين الدروس والكلمات المفتاحية والتكليفات المكتوبة، مش شرح كامل — معلّم عليها «مصدر مختصر».</p><p class="group-note">قواعد Bootstrap من مقال وصفحة سؤال وجواب، مفيش كورس Bootstrap على الموقع.</p><p class="group-note">قسم React ناقص عمدًا: مفيش دروس مكتوبة عن Props وState في النسخة المنشورة.</p><p class="group-note">أمثلة مشاريع الـFront-End snippets للتوضيح، مش كود جاهز للنسخ.</p>
       </header>
       
       <section class="section" id="sec-html" data-sec="html">
@@ -6588,6 +6594,1776 @@ p {
         </div>
       </article>
       </section>
+      <section class="section" id="sec-bootstrap" data-sec="bootstrap">
+        <header class="section-head">
+          <h3>Bootstrap</h3>
+          <span class="section-count">5 قاعدة</span>
+          <p class="section-desc">قواعد من مقال وصفحة سؤال وجواب على الموقع، مش من كورس — مفيش كورس Bootstrap على elzero.org.</p>
+        </header>
+        
+      <article class="rule" id="bootstrap-01" data-tag="Bootstrap" data-sec="bootstrap">
+        <div class="rule-head">
+          <span class="rule-num">01</span>
+          <h4 class="rule-title">خد فكرة عن الإصدار القديم واشتغل على الأحدث</h4>
+          <a class="rule-anchor" href="#bootstrap-01" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لازم تعرف الفرق بين إصدارات Bootstrap، وتاخد القديم كفكرة بس من غير ما تتعمق فيه، وتشتغل على الأحدث.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> مشاريع كتير على النت بإصدارات قديمة، ولو مش فاهم الفرق هتتلخبط في كل مثال تلاقيه.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">html</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>&lt;!-- كلاسات الشبكة زي col-sm-6 لسه موجودة في الإصدارين --&gt;
+&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-sm-6"&gt;نص&lt;/div&gt;
+    &lt;div class="col-sm-6"&gt;نص&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-bootstrap">Bootstrap</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">صفحة سؤال وجواب (مش درس في كورس) · الإصدار غير مذكور ·  — الإصدار كما يظهر في الصفحة: الإصدار الثالث / الإصدار الرابع <a class="src-link" href="https://elzero.org/answer-learn-bootstrap-three-or-four/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="bootstrap-02" data-tag="Bootstrap" data-sec="bootstrap">
+        <div class="rule-head">
+          <span class="rule-num">02</span>
+          <h4 class="rule-title">Bootstrap مش شرط في أي مشروع</h4>
+          <a class="rule-anchor" href="#bootstrap-02" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">HTML و CSS الأول، وأي framework أو UI Kit مجرد أداة بتوفر وقت، ومش لازم تضيفه للمشروع.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> لو أساسياتك ضعيفة، الـ framework بيغطي المشكلة مش بيحلها، وأول تعديل غريب هيتلخبط.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">html</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>&lt;style&gt;
+  .cards { display: flex; gap: 16px; flex-wrap: wrap; }
+  .card  { flex: 1 1 200px; padding: 20px; background: #f6f6f6; }
+&lt;/style&gt;
+&lt;div class="cards"&gt;
+  &lt;div class="card"&gt;واحد&lt;/div&gt;
+  &lt;div class="card"&gt;اتنين&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-bootstrap">Bootstrap</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">صفحة سؤال وجواب · الإصدار غير مذكور ·  <a class="src-link" href="https://elzero.org/can-i-create-design-without-boorstrap/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="bootstrap-03" data-tag="Bootstrap" data-sec="bootstrap">
+        <div class="rule-head">
+          <span class="rule-num">03</span>
+          <h4 class="rule-title">استخدمه في الكومبوننتس والـ Responsive</h4>
+          <a class="rule-anchor" href="#bootstrap-03" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">قيمته الحقيقية في الأجزاء الجاهزة (navbar، card، modal) وفي الـ responsive layout، مش في إنك تعيد بناء كل حاجة من الصفر.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> ده اللي بيوفر الوقت فعلاً، وده اللي الشركات بتستعمله عشانه.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">html</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>&lt;div class="card"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;كورس React&lt;/h5&gt;
+    &lt;p class="card-text"&gt;دروس مكتوبة خطوة بخطوة.&lt;/p&gt;
+    &lt;a href="#" class="btn btn-primary"&gt;ابدأ&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-bootstrap">Bootstrap</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">صفحة أدوات المطورين عن Bootstrap · الإصدار غير مذكور ·  <a class="src-link" href="https://elzero.org/tools-bootstrap/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="bootstrap-04" data-tag="Bootstrap" data-sec="bootstrap">
+        <div class="rule-head">
+          <span class="rule-num">04</span>
+          <h4 class="rule-title">متبصش على كود التصميم قبل ما تتعلم</h4>
+          <a class="rule-anchor" href="#bootstrap-04" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">اتعلم الأول، وطبّق تصميم كامل بـ Bootstrap 5 من أوله لآخره، وبعدها بص على الكود الجاهز.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> التطبيق الكامل هو اللي بيثبّت، والكود الجاهز في الأول بيخليك تنسخ من غير فهم.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">html</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>&lt;!-- ابدأ بالهيكل بنفسك قبل أي كلاسات جاهزة --&gt;
+&lt;section class="hero"&gt;
+  &lt;div class="container"&gt;
+    &lt;h1&gt;ابدأ التصميم&lt;/h1&gt;
+    &lt;p&gt;من غير ما تنسخ كود حد&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/section&gt;</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-bootstrap">Bootstrap</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">مقال إنشاء تصاميم بواسطة Frameworks و UI Kits · الإصدار غير مذكور ·  — الإصدار كما يظهر في الصفحة: Bootstrap 5 <a class="src-link" href="https://elzero.org/designs-with-frameworks-and-ui-kits/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="bootstrap-05" data-tag="Bootstrap" data-sec="bootstrap">
+        <div class="rule-head">
+          <span class="rule-num">05</span>
+          <h4 class="rule-title">جرّب تعمل Grid System بنفسك بالـ Sass</h4>
+          <a class="rule-anchor" href="#bootstrap-05" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">بعد ما تفهم شبكة Bootstrap، أعد بناءها بـ Sass loop بأيدك.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> بتفهم الفكرة من جوه، وبعدها أي framework بيتعلمه في نص ساعة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>$cols: 12;
+
+@for $i from 1 through $cols {
+  .col-#{$i} {
+    width: percentage($i / $cols);
+    float: left;
+  }
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-bootstrap">Bootstrap</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 15: Create Bootstrap Grid System <a class="src-link" href="https://elzero.org/sass-2021-create-bootstrap-grid-system/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      </section>
+      <section class="section" id="sec-sass" data-sec="sass">
+        <header class="section-head">
+          <h3>Sass</h3>
+          <span class="section-count">14 قاعدة</span>
+          <p class="section-desc">التحويل، المتغيرات، التقسيم، والـmixins. من كورس SASS المكتوب (عناوين الدروس والتكليفات).</p>
+        </header>
+        
+      <article class="rule" id="sass-01" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">01</span>
+          <h4 class="rule-title">Sass بيتحوّل لـ CSS عادي</h4>
+          <a class="rule-anchor" href="#sass-01" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">Sass مش بديل للـ CSS، إنت بتكتبه بصيغة أسهل وأداة الـ compile بتحوّله لملف CSS المتصفح بيفهمه.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> لو نسيت خطوة التحويل، تعديلاتك مش هتظهر على الصفحة خالص وهتفضل تدور على السبب.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>$brand: #0075ff;
+
+.card {
+  color: $brand;
+  border: 1px solid $brand;
+}
+
+// بعد الـ Compile الناتج CSS عادي:
+// .card { color: #0075ff; border: 1px solid #0075ff; }</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 1: Introduction and What Is SASS <a class="src-link" href="https://elzero.org/sass-2021-introduction-and-what-is-sass/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-02" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">02</span>
+          <h4 class="rule-title">خلي التحويل شغال لوحده</h4>
+          <a class="rule-anchor" href="#sass-02" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">بدل ما تنفّذ أمر التحويل بعد كل تعديل، شغّله مرة في وضع المراقبة وسيبه مفتوح طول ما إنت بتشتغل.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> بتشوف النتيجة في المتصفح أول ما تحفظ، وبتوفر وقت كبير.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">bash</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code># جهّز مجلدين: واحد تكتب فيه وواحد ينزل فيه الناتج
+mkdir -p scss css
+
+# راقب ملف واحد وحوّله مع كل حفظ
+sass --watch scss/main.scss css/main.css
+
+# ولو الملفات بقت كتير، راقب المجلد كله
+sass --watch scss:css</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 2: Sass Compilation Tools <a class="src-link" href="https://elzero.org/sass-2021-sass-compilation-tools/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-03" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">03</span>
+          <h4 class="rule-title">قسّم الكود لملفات واستدعيها من ملف رئيسي</h4>
+          <a class="rule-anchor" href="#sass-03" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">اعمل ملف لكل جزء (ألوان، أزرار، سكاشن)، ابدأ اسمه بشرطة سفلية، واستدعيه من الملف الرئيسي.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> المشروع بيكبر بسرعة، وملف واحد طويل بيخلي أي تعديل رحلة بحث.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>// scss/_colors.scss
+$main: #0075ff;
+$gray: #777;
+
+// scss/main.scss
+@use "colors";
+
+.title {
+  color: colors.$main;
+  border-bottom: 1px solid colors.$gray;
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 3: Import And Use And Advanced Architecture <a class="src-link" href="https://elzero.org/sass-2021-import-and-use-and-advanced-architecture/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-04" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">04</span>
+          <h4 class="rule-title">أي قيمة بتتكرر تبقى متغير</h4>
+          <a class="rule-anchor" href="#sass-04" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">اللون والمسافة ونصف القطر، كل واحد يتعرّف متغير مرة واحدة ويستخدم في كل مكان.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> تغيير لون الموقع يبقى سطر واحد بدل عشرين مكان.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>$radius: 6px;
+$gap: 20px;
+$main: #0075ff;
+
+.card {
+  border: 1px solid $main;
+  border-radius: $radius;
+  padding: $gap;
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 4: Variables <a class="src-link" href="https://elzero.org/sass-2021-variables/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-05" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">05</span>
+          <h4 class="rule-title">اعرف نطاق المتغير قبل ما تستخدمه</h4>
+          <a class="rule-anchor" href="#sass-05" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">متغير متعرّف جوه بلوك مش موجود بره؛ لو هتحتاجه في أكتر من مكان عرّفه في أعلى الملف.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> أغلب أخطاء Sass في البداية سببها متغير مش موجود في النطاق اللي بتستخدمه فيه.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>$size: 14px;        // متاح في الملف كله
+
+.card {
+  $pad: 10px;       // متاح جوه .card بس
+  padding: $pad;
+  font-size: $size;
+}
+
+// padding: $pad;   // هنا هيديك خطأ</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 4: Variables (كلمة البحث: Sass Variables And Scope) <a class="src-link" href="https://elzero.org/sass-2021-variables/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-06" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">06</span>
+          <h4 class="rule-title">استخدم &amp; بدل ما تكرر اسم الأب</h4>
+          <a class="rule-anchor" href="#sass-06" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">جوه الـ nesting، &amp; معناها العنصر الأب، فاستخدمها مع :hover و .active بدل كتابة الاسم من الأول.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> كود أقصر وواضح، ولو غيرت اسم الكلاس بيتغير في كل الحالات معاه.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>.btn {
+  background: #eee;
+
+  &amp;:hover {
+    background: #ddd;
+  }
+
+  &amp;.active {
+    border: 2px solid #333;
+  }
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 5: Nesting And Parent Element <a class="src-link" href="https://elzero.org/sass-2021-nesting-and-parent-element/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-07" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">07</span>
+          <h4 class="rule-title">خواص مشتركة؟ Placeholder و @extend</h4>
+          <a class="rule-anchor" href="#sass-07" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لو أكتر من كلاس بياخدوا نفس الخواص، حطها في %placeholder واستدعيها بـ @extend بدل ما تنسخها.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> الخواص مكتوبة مرة واحدة، وأي تعديل فيها بيمشي على كل الكلاسات.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>%box {
+  padding: 20px;
+  border-radius: 6px;
+  background: #f6f6f6;
+}
+
+.card { @extend %box; }
+.panel { @extend %box; }</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 6: Property Declarations And Placeholder <a class="src-link" href="https://elzero.org/sass-2021-property-declarations-and-placeholder/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-08" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">08</span>
+          <h4 class="rule-title">@if و @else لما التنسيق يعتمد على شرط</h4>
+          <a class="rule-anchor" href="#sass-08" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لو الشكل بيتغير حسب قيمة متغير (وضع ليلي، اتجاه، حجم)، اكتب المنطق مرة واحدة بـ @if.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> بتمنع تكرار بلوكات متشابهة الفرق بينها سطر واحد.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>$mode: dark;
+
+.page {
+  @if $mode == dark {
+    background: #111;
+    color: #eee;
+  } @else {
+    background: #fff;
+    color: #111;
+  }
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 7: Control Flow – If, Else <a class="src-link" href="https://elzero.org/sass-2021-control-flow-if-else/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-09" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">09</span>
+          <h4 class="rule-title">قيمة متغير جوه اسم؟ استخدم #{}</h4>
+          <a class="rule-anchor" href="#sass-09" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لو محتاج قيمة متغير تبقى جزء من اسم كلاس أو اسم خاصية، حطها بين #{}.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> من غير الأقواس دي Sass بيقرا الاسم كنص ثابت، فالنتيجة تطلع غلط من غير أي خطأ.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>$side: left;
+
+.icon-#{$side} {
+  border-#{$side}: 2px solid #0075ff;
+}
+
+// الناتج: .icon-left { border-left: ... }</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 9: Interpolation <a class="src-link" href="https://elzero.org/sass-2021-interpolation/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-10" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">10</span>
+          <h4 class="rule-title">Mixin لكل مجموعة خواص بتتكرر</h4>
+          <a class="rule-anchor" href="#sass-10" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لو عندك كذا خاصية بتيجي مع بعض بمدخلات مختلفة، اعملها mixin واستدعيها بـ @include.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> بتعدل في مكان واحد، وبتوحد الشكل في كل الصفحات.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>@mixin flex-center($dir: row) {
+  display: flex;
+  flex-direction: $dir;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero { @include flex-center; }
+.side { @include flex-center(column); }</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 11: Mixin And Include <a class="src-link" href="https://elzero.org/sass-2021-mixin-and-include/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-11" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">11</span>
+          <h4 class="rule-title">@content بيخلي الـ mixin يستقبل كود منك</h4>
+          <a class="rule-anchor" href="#sass-11" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">حط @content جوه الـ mixin، وابعتله البلوك اللي عايزه وقت الاستخدام.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> mixin واحد بيخدم حالات كتير بدل ما تعمل mixin لكل حالة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>@mixin on-hover {
+  transition: 0.3s;
+
+  &amp;:hover {
+    @content;
+  }
+}
+
+.card {
+  @include on-hover {
+    transform: translateY(-4px);
+  }
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 17: Practice Mixin With Content <a class="src-link" href="https://elzero.org/sass-2021-practice-mixin-with-content/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-12" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">12</span>
+          <h4 class="rule-title">Media queries في mixin واحد</h4>
+          <a class="rule-anchor" href="#sass-12" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">عرّف مقاسات الشاشات متغيرات، واعمل mixin بياخد المقاس ويلف الكود جواه.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> بدل ما تكرر @media في كل ملف، بتكتب سطر واحد وبتحافظ على نفس المقاسات.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>$mobile: 767px;
+
+@mixin breakpoint($size) {
+  @media (max-width: $size) {
+    @content;
+  }
+}
+
+.grid {
+  display: grid;
+
+  @include breakpoint($mobile) {
+    display: block;
+  }
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 18: Practice Create Media Queries Mixin <a class="src-link" href="https://elzero.org/sass-2021-practice-create-media-queries-mixin/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-13" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">13</span>
+          <h4 class="rule-title">الـ Loop بدل تكرار الكلاسات بالأرقام</h4>
+          <a class="rule-anchor" href="#sass-13" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لو بتكتب col-1 لحد col-12 بإيدك، استخدم @for؛ ولو بتلف على ألوان أو أسماء، استخدم @each مع Map.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> أربع سطور بتعمل شغل صفحة كاملة، وأي تعديل بيتم مرة واحدة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>@for $i from 1 through 4 {
+  .col-#{$i} { width: calc(100% / 4 * $i); }
+}
+
+$alerts: (info: #0075ff, warn: #f59e0b);
+
+@each $name, $color in $alerts {
+  .alert-#{$name} { border-color: $color; }
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 12: Loop – For و الدرس 13: Loop – Each And Maps — و <a class="src-link" href="https://elzero.org/sass-2021-loop-for/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="sass-14" data-tag="Sass" data-sec="sass">
+        <div class="rule-head">
+          <span class="rule-num">14</span>
+          <h4 class="rule-title">Function بترجع قيمة، Mixin بتطلع خواص</h4>
+          <a class="rule-anchor" href="#sass-14" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لو محتاج رقم أو قيمة تتحسب استخدم @function؛ ولو محتاج خواص CSS تتنفذ استخدم mixin.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> الخلط بينهم بيخليك تكتب كود شغال بس مش مفهوم، وتصحح فيه كتير.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>@function half($size) {
+  @return $size / 2;
+}
+
+.box {
+  width: 400px;
+  padding: half(40px);
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-sass">Sass</span><span class="tag t-short">مصدر مختصر</span>
+          <span class="rule-src">كورس SASS · الإصدار غير مذكور · الدرس 16: Function <a class="src-link" href="https://elzero.org/sass-2021-function/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      </section>
+      <section class="section" id="sec-react" data-sec="react">
+        <header class="section-head">
+          <h3>React</h3>
+          <span class="section-count">20 قاعدة</span>
+          <p class="section-desc">المكوّنات، JSX، Vite، و#root. من الدروس المكتوبة المتاحة في كورس Reactjs.</p>
+        </header>
+        
+      <article class="rule" id="react-01" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">01</span>
+          <h4 class="rule-title">React مكتبة لبناء واجهة، مش لغة جديدة</h4>
+          <a class="rule-anchor" href="#react-01" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">React بتخليك توصف الشكل المطلوب حسب البيانات وهي بتحدّث اللي لازم يتحدث، ولسه محتاج JavaScript و CSS عادي.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> لو دخلت بتفكير "لغة جديدة هحفظها" هتتعلم كلام مش هتعرف تطبقه.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>function Cart() {
+  const count = 3;
+
+  return &lt;p&gt;عدد المنتجات: {count}&lt;/p&gt;;
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 17/11/2026 · الدرس: فكرة React وطريقة بناء الواجهة <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/what-is-react/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-02" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">02</span>
+          <h4 class="rule-title">الـ Component جزء له مسؤولية واحدة</h4>
+          <a class="rule-anchor" href="#react-02" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">قسّم الواجهة لأجزاء، كل جزء مسؤول عن حاجة واضحة، واستخدم نفس الجزء أكتر من مرة بدل تكرار الكود.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> تعديل الجزء بيحصل في مكان واحد، وبيمشي على كل الأماكن اللي بيظهر فيها.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>function ProductCard() {
+  return (
+    &lt;div className="card"&gt;
+      &lt;h3&gt;لابتوب&lt;/h3&gt;
+      &lt;p&gt;12000 جنيه&lt;/p&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 17/11/2026 · الدرس: فكرة React وطريقة بناء الواجهة <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/what-is-react/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-03" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">03</span>
+          <h4 class="rule-title">React مش الموقع كله</h4>
+          <a class="rule-anchor" href="#react-03" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">React مسؤولة عن الواجهة بس؛ الحسابات وقاعدة البيانات والصلاحيات شغل السيرفر، والواجهة بتطلب البيانات وتعرضها.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> عشان متحاولش تعمل في المتصفح شغل السيرفر، وتتعب في حاجة مكانها غلط.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>// الحساب والصلاحيات على السيرفر، وهنا بنعرض بس
+function Products() {
+  const products = [
+    { id: 1, name: "لابتوب" },
+    { id: 2, name: "موبايل" },
+  ];
+
+  return (
+    &lt;ul&gt;
+      {products.map((item) =&gt; (
+        &lt;li key={item.id}&gt;{item.name}&lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 17/11/2026 · الدرس: فكرة React وطريقة بناء الواجهة <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/what-is-react/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-04" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">04</span>
+          <h4 class="rule-title">SPA ولا صفحات متعددة؟ القرار حسب احتياج المشروع</h4>
+          <a class="rule-anchor" href="#react-04" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">متختارش SPA من شكل التصميم؛ SPA مناسبة لو فيه تفاعل مستمر وتنقل كتير جوه نفس الشاشة.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> موقع مقالات بسيط ممكن يكون أسرع وأرخص بالطريقة التقليدية، والشكل لوحده مش دليل.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>// نفس المستند، والمحتوى بيتغير حسب الرابط
+function App() {
+  const path = window.location.pathname;
+
+  return path === "/cart" ? &lt;p&gt;السلة&lt;/p&gt; : &lt;p&gt;المنتجات&lt;/p&gt;;
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: فكرة SPA والفرق عن المواقع متعددة الصفحات <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/spa-and-multi-page-websites/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-05" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">05</span>
+          <h4 class="rule-title">SPA مش معناها إن مفيش سيرفر</h4>
+          <a class="rule-anchor" href="#react-05" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">التطبيق لسه بيطلب بيانات من السيرفر؛ الفرق إنه مش بيحمّل ملف HTML جديد لكل شاشة.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> كتير بيفتكر إن SPA معناها بيانات ثابتة جوه الملف، وبعدها يستغرب إن الصفحة فاضية.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>async function loadProducts() {
+  const res = await fetch("/api/products");
+
+  return res.json();
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: فكرة SPA والفرق عن المواقع متعددة الصفحات <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/spa-and-multi-page-websites/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-06" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">06</span>
+          <h4 class="rule-title">متبدأش React قبل أساسيات JavaScript</h4>
+          <a class="rule-anchor" href="#react-06" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لازم HTML و CSS تعرف تعمل بيهم صفحة، وفي JavaScript: متغيرات ودوال وشروط ومصفوفات وكائنات، ومعاهم import و export و destructuring.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> معظم الكود اللي هتكتبه JavaScript، والمشكلة اللي هتقابلك غالبًا مش في React نفسه.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">javascript</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>const { name, price } = product;            // destructuring
+import { formatPrice } from "./helpers.js";
+
+export default function total(items) {
+  return items.length;
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 17/11/2026 · الدرس: متطلبات الكورس <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/course-requirements/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-07" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">07</span>
+          <h4 class="rule-title">جهّز الأدوات وتأكد من الإصدارات</h4>
+          <a class="rule-anchor" href="#react-07" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">Node.js إصدار LTS حديث، و npm، ومحرر، ومتصفح حديث، وتأكد إنهم شغالين بأمر واحد قبل ما تبدأ.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> أغلب أخطاء أول يوم سببها إصدار قديم أو أداة مش متثبتة، وبتضيع وقت في مكان غلط.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">bash</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code># نفّذ كل أمر لوحده، والمطلوب رقم إصدار ظاهر
+node --version
+npm --version
+git --version
+
+# رقم مش ظاهر؟ ثبّت الأداة وافتح Terminal جديدة
+# وإصدار Node يكون LTS مدعوم مش قديم</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: تجهيز أدوات العمل <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/development-environment/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-08" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">08</span>
+          <h4 class="rule-title">أنشئ المشروع بـ Vite واختار JavaScript</h4>
+          <a class="rule-anchor" href="#react-08" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">استخدم أداة Vite، واختار React، واختار JavaScript مش TypeScript في البداية، ومتخليش الأداة تثبت وتشغل لوحدها.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> بتفضل ماشي خطوة خطوة وعارف كل أمر بينفّذ إيه، وده اللي هينفعك لما يحصل خطأ.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">bash</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code># شغّل الأداة من داخل مجلد المشاريع
+npm create vite@latest
+
+# والرد على الأسئلة بالترتيب كده:
+# Project Name: react-basics
+# Framework: React
+# Variant: JavaScript
+# Install with npm and start now? No</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: إنشاء أول مشروع React <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/create-first-app/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-09" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">09</span>
+          <h4 class="rule-title">ادخل مجلد المشروع قبل التثبيت</h4>
+          <a class="rule-anchor" href="#react-09" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">بعد إنشاء المشروع اعمل cd للمجلد، وبعدها npm install، وبعدها npm run dev، وسيب الـ Terminal شغالة.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> لو الـ Terminal في مجلد تاني هتلاقي خطأ إن package.json مش موجود، وهتفضل تدور على السبب.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">bash</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code># اتأكد إنك جوه مجلد المشروع قبل أي أمر
+pwd
+cd react-basics
+
+npm install
+npm run dev
+
+# افتح الرابط اللي ظهر، زي http://localhost:5173
+# ولما تخلص اضغط Ctrl + C عشان توقف السيرفر</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: إنشاء أول مشروع React <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/create-first-app/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-10" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">10</span>
+          <h4 class="rule-title">الحزم تتثبت بالأمر، وملفاتها متتلمسش بإيدك</h4>
+          <a class="rule-anchor" href="#react-10" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">أي حزمة تثبتها بـ npm install وتشيلها بـ npm uninstall، ومتعدلش حاجة جوه node_modules.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> أي تعديل جوه node_modules بيضيع مع أول تثبيت جديد، ومش بيتنقل مع المشروع.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">bash</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code># التثبيت
+npm install dayjs
+npm i dayjs          # نفس الأمر باختصار
+
+# شوف الحزمة اتضافت فين في package.json
+cat package.json
+
+# والإزالة
+npm uninstall dayjs</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: فهم الحزم وإدارتها <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/managing-packages/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-11" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">11</span>
+          <h4 class="rule-title">احتفظ بـ package.json و package-lock.json</h4>
+          <a class="rule-anchor" href="#react-11" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">package.json فيه احتياجات المشروع وأوامر التشغيل، والـ lock بيسجل الإصدارات الدقيقة؛ الاتنين يفضلوا مع المشروع.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> من غيرهم أي جهاز تاني هيثبت إصدارات مختلفة، والمشروع يشتغل عندك ويقع عند غيرك.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">json</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>{
+  "name": "react-basics",
+  "version": "0.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "dayjs": "^1.11.0"
+  }
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: فهم الحزم وإدارتها <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/managing-packages/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-12" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">12</span>
+          <h4 class="rule-title">#root و main.jsx: سلسلة العرض</h4>
+          <a class="rule-anchor" href="#react-12" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">React بتعرض الواجهة جوه عنصر id="root" اللي في index.html، وملف main.jsx هو اللي بيربط App بالمكان ده.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> لو مش فاهم السلسلة دي، هتدور كتير على مكان تعديل العنوان اللي على الشاشة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>// index.html جواه: &lt;div id="root"&gt;&lt;/div&gt;
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+
+createRoot(document.getElementById("root")).render(
+  &lt;StrictMode&gt;
+    &lt;App /&gt;
+  &lt;/StrictMode&gt;
+);</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: فهم ملفات المشروع <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/project-structure/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-13" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">13</span>
+          <h4 class="rule-title">التعديل اليومي في App.jsx</h4>
+          <a class="rule-anchor" href="#react-13" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">اللي بيتغير على الشاشة بيتكتب في App.jsx؛ main.jsx وإعدادات Vite مش مكان التعديل اليومي.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> بتوفر وقت، وبتمنع أعطال في نقطة الربط بين React والصفحة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>function App() {
+  return &lt;h1&gt;أول صفحة ليّا&lt;/h1&gt;;
+}
+
+export default App;</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: فهم ملفات المشروع <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/project-structure/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-14" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">14</span>
+          <h4 class="rule-title">JSX محتاج أب واحد أو Fragment</h4>
+          <a class="rule-anchor" href="#react-14" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لو رجّعت عنصرين جنب بعض من غير ما تجمعهم، الكود مش هيشتغل؛ جمّعهم في عنصر واحد أو في &lt;&gt; &lt;/&gt;.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> الخطأ ده بيوقف الصفحة كلها، وحله سطر واحد، وأغلب المبتدئين بيقفوا عنده.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>function App() {
+  return (
+    &lt;&gt;
+      &lt;h1&gt;عنوان&lt;/h1&gt;
+      &lt;p&gt;فقرة&lt;/p&gt;
+    &lt;/&gt;
+  );
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: مقدمة عن JSX <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/introduction-to-jsx/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-15" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">15</span>
+          <h4 class="rule-title">في JSX: className ووسوم مقفولة وأسماء بحرف كبير</h4>
+          <a class="rule-anchor" href="#react-15" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">اكتب className بدل class، واقفل كل وسم حتى input، واسم أي Component يبدأ بحرف كبير.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> React بتفرق بكده بين مكونك وعنصر HTML عادي، والغلط فيهم بيطلع تحذير مش واضح.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>function App() {
+  return (
+    &lt;div className="box"&gt;
+      &lt;input type="text" placeholder="اسمك" /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: مقدمة عن JSX <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/introduction-to-jsx/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-16" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">16</span>
+          <h4 class="rule-title">الأقواس {} للتعبير بس</h4>
+          <a class="rule-anchor" href="#react-16" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">بين {} اكتب تعبير بيرجع قيمة؛ التعريفات والشروط تتكتب قبل return.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> كتابة تعريف متغير أو if جوه JSX بتعمل خطأ، والناس بتضيع وقت في فهمه.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>function App() {
+  const price = 120;
+  const onSale = price &lt; 150;
+
+  return (
+    &lt;p&gt;{onSale ? "عليه خصم" : "سعره عادي"} — {price} جنيه&lt;/p&gt;
+  );
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: استخدام JavaScript داخل JSX <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/javascript-inside-jsx/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-17" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">17</span>
+          <h4 class="rule-title">نص ثابت بين تنصيص، وقيمة متغيرة بين أقواس</h4>
+          <a class="rule-anchor" href="#react-17" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">className="description" للنص الثابت، و className={myClass} للقيمة الجاية من متغير.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> الفرق ده أكتر حاجة بتتلخبط فيها في البداية، وبيطلع شكل غلط من غير أي خطأ.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>function App() {
+  const cls = "description";
+
+  return &lt;p className={cls}&gt;كورس React&lt;/p&gt;;
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: استخدام JavaScript داخل JSX <a class="src-link" href="https://elzero.org/text-courses/reactjs/introduction/javascript-inside-jsx/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-18" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">18</span>
+          <h4 class="rule-title">المكون دالة بترجع JSX، وتعريفها برة الأب</h4>
+          <a class="rule-anchor" href="#react-18" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">عرّف المكون كدالة اسمها بحرف كبير وبترجع JSX، وعرّفها برة دالة الأب لأن كل واحد فيهم مكون مستقل.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> كده تقدر تستخدم المكون في أكتر من مكان، وتعدله من نقطة واحدة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>function Header() {
+  return &lt;h1&gt;متجري&lt;/h1&gt;;
+}
+
+function App() {
+  return &lt;Header /&gt;;
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 17/11/2026 · الدرس: إنشاء أول Component <a class="src-link" href="https://elzero.org/text-courses/reactjs/components-and-props/thinking-in-components/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-19" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">19</span>
+          <h4 class="rule-title">متحوّلش كل عنصر لمكون</h4>
+          <a class="rule-anchor" href="#react-19" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">اعمل مكون للجزء اللي له وظيفة واضحة أو اللي هتكرره؛ العنصر الصغير اللي مش هيتكرر يفضل زي ما هو.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> مكونات زيادة عن اللزوم بتخلي المشروع أصعب في المتابعة مش أسهل.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>function App() {
+  return (
+    &lt;main&gt;
+      &lt;h1&gt;عنوان&lt;/h1&gt;
+      &lt;p&gt;فقرة عادية مش محتاجة مكون لوحدها&lt;/p&gt;
+    &lt;/main&gt;
+  );
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 17/11/2026 · الدرس: إنشاء أول Component <a class="src-link" href="https://elzero.org/text-courses/reactjs/components-and-props/thinking-in-components/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="react-20" data-tag="React" data-sec="react">
+        <div class="rule-head">
+          <span class="rule-num">20</span>
+          <h4 class="rule-title">export default واحد لكل ملف، ومسار صح في الـ import</h4>
+          <a class="rule-anchor" href="#react-20" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">كل ملف بيصدّر default واحد، وتستورده بمسار يبدأ بـ ./ وبنفس حروف اسم الملف بالظبط.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> المسار الغلط أو حرف كبير مكان صغير بيكسر التشغيل برسالة مش واضحة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">jsx</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>// src/components/Header.jsx
+function Header() {
+  return &lt;h1&gt;متجري&lt;/h1&gt;;
+}
+
+export default Header;
+
+// src/App.jsx
+import Header from "./components/Header.jsx";</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-react">React</span>
+          <span class="rule-src">كورس Reactjs · الإصدار غير مذكور · تاريخ الصفحة 18/11/2026 · الدرس: فصل ال Component في ملف مستقل <a class="src-link" href="https://elzero.org/text-courses/reactjs/components-and-props/separating-components-into-files/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      </section>
+      <section class="section" id="sec-projects" data-sec="projects">
+        <header class="section-head">
+          <h3>مشاريع Front-End</h3>
+          <span class="section-count">19 قاعدة</span>
+          <p class="section-desc">قواعد مستخرجة من قوالب ومشاريع الموقع المكتوبة: متغيرات، كلاسات مساعدة، بيانات، وأنيميشن.</p>
+        </header>
+        
+      <article class="rule" id="projects-01" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">01</span>
+          <h4 class="rule-title">ابدأ بقوالب HTML و CSS كاملة قبل JavaScript</h4>
+          <a class="rule-anchor" href="#projects-01" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">قبل ما تدخل JavaScript، اعمل 3 أو 4 قوالب كاملة بـ HTML و CSS بس، كل واحد من الأول للآخر.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> القوالب هي اللي بتثبّت الـ layout والـ responsive، وبعدها JavaScript بيبقى إضافة مش معركة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">html</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>&lt;header class="header"&gt;
+  &lt;div class="container"&gt;لوجو + قائمة&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;section class="services"&gt;
+  &lt;div class="container"&gt;كروت الخدمات&lt;/div&gt;
+&lt;/section&gt;
+
+&lt;footer class="footer"&gt;حقوق الموقع&lt;/footer&gt;</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس 4 Practical Templates · الإصدار غير مذكور · التطبيق: HTML and CSS Template 1 <a class="src-link" href="https://elzero.org/courses/practical-html-css-4-templates/html-and-css-template-1/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-02" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">02</span>
+          <h4 class="rule-title">ترتيب الـ head بيفرق</h4>
+          <a class="rule-anchor" href="#projects-02" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">حمّل ملف الـ reset الأول، وبعده مكتبة الأيقونات، وبعده ملف التنسيق بتاعك.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> ملفك لازم ييجي الأخير عشان يتفوق على الافتراضي، ولو جيت قبله هتفضل تحارب بـ !important.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">html</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;link rel="stylesheet" href="css/normalize.css" /&gt;
+  &lt;link rel="stylesheet" href="css/all.min.css" /&gt;
+  &lt;link rel="stylesheet" href="css/main.css" /&gt;
+&lt;/head&gt;</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس 4 Practical Templates · الإصدار غير مذكور · التطبيق: HTML and CSS Template 2 <a class="src-link" href="https://elzero.org/courses/practical-html-css-4-templates/html-and-css-template-2/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-03" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">03</span>
+          <h4 class="rule-title">خطوط جوجل: preconnect وأوزان محددة</h4>
+          <a class="rule-anchor" href="#projects-03" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">حط preconnect قبل رابط الخط، واطلب الأوزان اللي بتستخدمها بس.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> بيقلل وقت التحميل، وبيمنع تحميل أوزان مش مستخدمة في التصميم.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">html</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>&lt;head&gt;
+  &lt;meta charset="UTF-8" /&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;
+  &lt;title&gt;متجري&lt;/title&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com" /&gt;
+  &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /&gt;
+  &lt;link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&amp;display=swap" rel="stylesheet" /&gt;
+&lt;/head&gt;
+&lt;!-- وفي ملف الـ CSS: body { font-family: "Cairo", sans-serif; } --&gt;</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس 4 Practical Templates · الإصدار غير مذكور · التطبيق: HTML and CSS Template 3 <a class="src-link" href="https://elzero.org/courses/practical-html-css-4-templates/html-and-css-template-3/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-04" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">04</span>
+          <h4 class="rule-title">متغيرات الألوان في :root</h4>
+          <a class="rule-anchor" href="#projects-04" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">اللون الأساسي والمسافات والـ transition تتعرّف متغيرات في :root، وتستخدمها بـ var() في كل الملف.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> تغيير هوية الموقع بيبقى تعديل 3 سطور بدل مطاردة كل لون في الملف.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>:root {
+  --main-color: #19c8fa;
+  --section-padding: 100px;
+  --main-transition: 0.3s;
+}
+
+.section {
+  padding-top: var(--section-padding);
+  padding-bottom: var(--section-padding);
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس 4 Practical Templates · الإصدار غير مذكور · التطبيق: HTML and CSS Template 2 <a class="src-link" href="https://elzero.org/courses/practical-html-css-4-templates/html-and-css-template-2/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-05" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">05</span>
+          <h4 class="rule-title">Global Rules و .container قبل أي سكشن</h4>
+          <a class="rule-anchor" href="#projects-05" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">ابدأ الملف ببلوك قواعد عامة (box-sizing، مسافات صفر، قائمة بدون نقاط) وكلاس .container للعرض والتوسيط.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> كل السكاشن بتعتمد على نفس العرض، فالصفحة بتبقى مستوية من غير تظبيط كل سكشن لوحده.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>* { box-sizing: border-box; padding: 0; margin: 0; }
+ul { list-style: none; }
+.container { padding: 0 15px; margin: 0 auto; }
+
+@media (min-width: 768px) { .container { width: 750px; } }
+@media (min-width: 992px) { .container { width: 970px; } }</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس 4 Practical Templates · الإصدار غير مذكور · التطبيق: HTML and CSS Template 2 <a class="src-link" href="https://elzero.org/courses/practical-html-css-4-templates/html-and-css-template-2/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-06" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">06</span>
+          <h4 class="rule-title">نفس نقاط التوقف في الموقع كله</h4>
+          <a class="rule-anchor" href="#projects-06" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">استخدم مجموعة واحدة من المقاسات (767/768، 991/992، 1199/1200) في كل السكاشن ومتخترعش أرقام جديدة لكل جزء.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> التنقل بين المقاسات بيبقى متسق، ومفيش سكشن بيتكسر لوحده في مقاس معين.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>@media (max-width: 767px) {
+  .main-nav { display: none; }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  .main-nav { gap: 10px; }
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس 4 Practical Templates · الإصدار غير مذكور · التطبيق: HTML and CSS Template 2 <a class="src-link" href="https://elzero.org/courses/practical-html-css-4-templates/html-and-css-template-2/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-07" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">07</span>
+          <h4 class="rule-title">الكروت المتشابهة بالـ grid الأوتوماتيك</h4>
+          <a class="rule-anchor" href="#projects-07" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">بدل ما تحسب أعمدة بإيدك، استخدم repeat(auto-fill, minmax(...)) وسيب الـ grid يظبط نفسه.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> نفس الكود بيشتغل على الموبايل والشاشة الكبيرة من غير ما تضيف media query.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.card { background: #fff; padding: 20px; border-radius: 6px; }</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس 4 Practical Templates · الإصدار غير مذكور · التطبيق: HTML and CSS Template 2 <a class="src-link" href="https://elzero.org/courses/practical-html-css-4-templates/html-and-css-template-2/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-08" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">08</span>
+          <h4 class="rule-title">ملف كلاسات مساعدة بتاعك</h4>
+          <a class="rule-anchor" href="#projects-08" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">اعمل ملف فيه كلاسات صغيرة لكل خاصية متكررة (display، padding، radius، font-size) واستخدمها في الـ HTML.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> بيقصّر الكود وبيسرّع التعديل، وده نفس أسلوب القالب الرابع في الكورس.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>.d-flex  { display: flex; }
+.align-center { align-items: center; }
+.p-20    { padding: 20px; }
+.rad-6   { border-radius: 6px; }
+.fs-14   { font-size: 14px; }</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس 4 Practical Templates · الإصدار غير مذكور · التطبيق: HTML and CSS Template 4 <a class="src-link" href="https://elzero.org/courses/practical-html-css-4-templates/html-and-css-template-4/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-09" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">09</span>
+          <h4 class="rule-title">التوسيط: اعرف أكتر من طريقة واختار الأنسب</h4>
+          <a class="rule-anchor" href="#projects-09" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">التوسيط الأفقي والرأسي ليه أكتر من حل؛ استخدم flex في الحالات العادية، و position لما تحتاج عنصر فوق عنصر.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> لو عندك طريقة واحدة بس، هتلف حول المشكلة بدل ما تحلها في سطرين.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>.box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 300px;
+}
+
+.item { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Front-End Tutorials · الإصدار غير مذكور · التطبيق: Centering Elements Horizontally And Vertically <a class="src-link" href="https://elzero.org/courses/front-end-tutorials/centering-elements-horizontally-and-vertically/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-10" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">10</span>
+          <h4 class="rule-title">مؤشر تقدم الصفحة من أرقام الصفحة نفسها</h4>
+          <a class="rule-anchor" href="#projects-10" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">احسب الطول الكلي من scrollHeight ناقص clientHeight، والنسبة من scrollTop، متستخدمش أرقام ثابتة.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> أي محتوى جديد بيتضاف للصفحة المؤشر بيفضل مظبوط من غير تعديل كود.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">javascript</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>const total = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+
+window.addEventListener("scroll", () =&gt; {
+  const done = document.documentElement.scrollTop;
+  bar.style.width = `${(done / total) * 100}%`;
+});</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Front-End Tutorials · الإصدار غير مذكور · التطبيق: Create Page Scroll Progress <a class="src-link" href="https://elzero.org/courses/front-end-tutorials/create-page-scroll-progress/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-11" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">11</span>
+          <h4 class="rule-title">أي حاجة بتفتح فوق الصفحة تتقفل بـ Escape</h4>
+          <a class="rule-anchor" href="#projects-11" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">القائمة أو النافذة اللي بتفتح فوق المحتوى، لازم تتقفل بزرار وكمان بمفتاح Escape.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> المستخدم بيدوّر على Escape غريزيًا، ومن غيرها بيحس إن الصفحة اتعلّقت.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">javascript</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>toggle.onclick = () =&gt; nav.classList.add("open");
+closeBtn.onclick = () =&gt; nav.classList.remove("open");
+
+document.addEventListener("keyup", (e) =&gt; {
+  if (e.key === "Escape") nav.classList.remove("open");
+});</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Front-End Tutorials · الإصدار غير مذكور · التطبيق: Fullscreen Navigation <a class="src-link" href="https://elzero.org/courses/front-end-tutorials/fullscreen-navigation/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-12" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">12</span>
+          <h4 class="rule-title">اربط التاب بمحتواه بـ data-</h4>
+          <a class="rule-anchor" href="#projects-12" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">بدل شرط لكل تاب في JavaScript، حط في العنصر data-target فيه selector المحتوى، واقرأه بـ dataset.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> تاب جديد بيبقى سطر HTML، من غير أي تعديل في الـ JS.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">html</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>&lt;ul class="tabs"&gt;
+  &lt;li class="active" data-target=".one"&gt;تاب 1&lt;/li&gt;
+  &lt;li data-target=".two"&gt;تاب 2&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class="one"&gt;محتوى 1&lt;/div&gt;
+&lt;div class="two"&gt;محتوى 2&lt;/div&gt;
+
+&lt;script&gt;
+  document.querySelectorAll(".tabs li").forEach((tab) =&gt; {
+    tab.onclick = (e) =&gt; {
+      document.querySelector(e.currentTarget.dataset.target).style.display = "block";
+    };
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Front-End Tutorials · الإصدار غير مذكور · التطبيق: Create Tabs <a class="src-link" href="https://elzero.org/courses/front-end-tutorials/create-tabs/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-13" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">13</span>
+          <h4 class="rule-title">localStorage: اقرأ الأول، واحفظ بعد كل تغيير</h4>
+          <a class="rule-anchor" href="#projects-13" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">أول ما التطبيق يفتح اقرأ البيانات من localStorage، وبعد أي إضافة أو حذف احفظ المصفوفة تاني بـ JSON.stringify.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> من غير الخطوتين دول البيانات بتضيع مع أول refresh، والتطبيق بيبان بايظ.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">javascript</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+function save() {
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Front-End Tutorials · الإصدار غير مذكور · التطبيق: To Do Application With Local Storage <a class="src-link" href="https://elzero.org/courses/front-end-tutorials/to-do-application-with-local-storage/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-14" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">14</span>
+          <h4 class="rule-title">تحقق من الإدخال قبل ما تطلب من الـ API</h4>
+          <a class="rule-anchor" href="#projects-14" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">قبل أي fetch، اتأكد إن الحقل مش فاضي، واعرض رسالة واضحة، وظبط الشاشة على النتيجة.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> الطلب بقيمة فاضية بيرجعلك نتيجة غلط أو صفحة فاضية، والمستخدم مش فاهم إيه اللي حصل.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">javascript</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>function getRepos() {
+  if (input.value.trim() === "") {
+    box.innerHTML = "&lt;span&gt;اكتب اسم المستخدم الأول&lt;/span&gt;";
+    return;
+  }
+
+  fetch(`https://api.github.com/users/${input.value}/repos`)
+    .then((res) =&gt; res.json())
+    .then(render);
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Front-End Tutorials · الإصدار غير مذكور · التطبيق: Fetch Github Repositories <a class="src-link" href="https://elzero.org/courses/front-end-tutorials/fetch-github-repositories/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-15" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">15</span>
+          <h4 class="rule-title">أي عدّاد بيتوقف لما يوصل النهاية</h4>
+          <a class="rule-anchor" href="#projects-15" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">احسب الفرق بين الوقت الحالي وتاريخ النهاية، ووقّف الـ interval لما الفرق يبقى أقل من صفر.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> العدّاد اللي مش بيتوقف بيفضل شغال في الخلفية، وبيطلع أرقام سالبة على الشاشة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">javascript</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>const timer = setInterval(() =&gt; {
+  const diff = endDate - Date.now();
+
+  if (diff &lt; 0) return clearInterval(timer);
+
+  days.textContent = Math.floor(diff / (1000 * 60 * 60 * 24));
+}, 1000);</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Front-End Tutorials · الإصدار غير مذكور · التطبيق: Create Countdown Timer <a class="src-link" href="https://elzero.org/courses/front-end-tutorials/create-countdown-timer/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-16" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">16</span>
+          <h4 class="rule-title">فلاج عشان الأنيميشن ميتكررش</h4>
+          <a class="rule-anchor" href="#projects-16" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لو حركة بتبدأ لما السكشن يظهر، حط متغير started وخليه true بعد أول مرة.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> من غير الفلاج الحركة بتعيد من الأول مع كل حركة scroll، والشكل بيبقى مهزوز.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">javascript</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>let started = false;
+
+window.addEventListener("scroll", () =&gt; {
+  if (window.scrollY &gt;= section.offsetTop &amp;&amp; !started) {
+    nums.forEach(countUp);
+    started = true;
+  }
+});</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Front-End Tutorials · الإصدار غير مذكور · التطبيق: Increase Numbers On Scrolling <a class="src-link" href="https://elzero.org/courses/front-end-tutorials/increase-numbers-on-scrolling/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-17" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">17</span>
+          <h4 class="rule-title">خيارات المستخدم تتخزن وتترجع</h4>
+          <a class="rule-anchor" href="#projects-17" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">في مشروع كامل، أي خيار بيختاره المستخدم (وضع ليلي، لون، خلفية) يتخزن في localStorage ويتطبق أول ما الصفحة تفتح.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> التجربة بتبقى محفوظة، والمشروع بيبان شغال باحتراف مش تجربة مؤقتة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">javascript</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>const saved = localStorage.getItem("theme") || "light";
+document.body.dataset.theme = saved;
+
+darkBtn.onclick = () =&gt; {
+  document.body.dataset.theme = "dark";
+  localStorage.setItem("theme", "dark");
+};</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Special JS Template · الإصدار غير مذكور · التطبيق: Special JS Template <a class="src-link" href="https://elzero.org/courses/special-js-template/special-js-template/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-18" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">18</span>
+          <h4 class="rule-title">جمّع مرجع بصري قبل ما تبدأ كود</h4>
+          <a class="rule-anchor" href="#projects-18" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">قبل أول سطر في أي مشروع، اختار مرجع أو اتنين واستخرج منهم الألوان والمسافات والتقسيم.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> بتوفر وقت كبير في التعديل، وبتمنع الشكل العشوائي اللي بيخلص بإعادة بناء.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>/* الألوان والمسافات تتكتب الأول، وبعدها السكاشن */
+:root {
+  --primary: #0075ff;
+  --space: 24px;
+  --radius: 8px;
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Special JS Template · الإصدار غير مذكور · التطبيق: Special JS Template <a class="src-link" href="https://elzero.org/courses/special-js-template/special-js-template/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="projects-19" data-tag="مشاريع" data-sec="projects">
+        <div class="rule-head">
+          <span class="rule-num">19</span>
+          <h4 class="rule-title">أعِد بناء قالب كامل بـ Sass</h4>
+          <a class="rule-anchor" href="#projects-19" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">بعد ما تتعلم Sass، اختار قالب كامل وأعد بناءه بملفات مقسّمة و mixins بدل CSS عادي.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> ده اللي بيحوّل المعرفة لخبرة، وبيوريك مشاكل التنظيم الحقيقية اللي مش هتلاقيها في الأمثلة الصغيرة.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">scss</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>// scss/main.scss
+@use "variables";
+@use "mixins";
+@use "layout";
+@use "sections";</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-projects">مشاريع</span>
+          <span class="rule-src">كورس Sass Template · الإصدار غير مذكور · التطبيق: Sass Template <a class="src-link" href="https://elzero.org/courses/sass-template/sass-template/" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      </section>
+    </section>
+    <section class="group" id="grp-design">
+      <header class="group-head">
+        <h2>ملاحظات تصميم من سيف</h2>
+        <span class="group-count">5 قاعدة</span>
+        <p class="group-tagline">مش من كورسات الزيرو — مصادرها MDN وW3C.</p>
+        <p class="group-note">القسم ده مش جزء من قواعد الزيرو، ومصادره الرسمية مكتوبة مع كل ملاحظة.</p>
+      </header>
+      
+      <section class="section" id="sec-design" data-sec="design">
+        <header class="section-head">
+          <h3>ملاحظات تصميم</h3>
+          <span class="section-count">5 قاعدة</span>
+          <p class="section-desc">خمس ملاحظات عملية للواجهة، مستقلة عن قواعد الكورسات.</p>
+        </header>
+        
+      <article class="rule" id="design-01" data-tag="تصميم" data-sec="design">
+        <div class="rule-head">
+          <span class="rule-num">01</span>
+          <h4 class="rule-title">متغيرات CSS مشتركة في :root</h4>
+          <a class="rule-anchor" href="#design-01" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">عرّف الألوان والمسافات والخطوط مرة واحدة كمتغيرات في :root، واستخدمها بـ var() في كل الملفات.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> تغيير الهوية كلها يبقى في مكان واحد، والقيم متتكررش في عشرين سطر.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>:root {
+  --bg: #0b0d0e;
+  --text: #e9e6df;
+  --accent: #d7a95f;
+  --space: 1rem;
+}
+
+.card {
+  background: var(--bg);
+  color: var(--text);
+  padding: var(--space);
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-design">تصميم</span>
+          <span class="rule-src">ملاحظة تصميم (مش من كورسات الزيرو) · — · MDN — Using CSS custom properties <a class="src-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="design-02" data-tag="تصميم" data-sec="design">
+        <div class="rule-head">
+          <span class="rule-num">02</span>
+          <h4 class="rule-title">خط عربي مقروء على شاشة 360px</h4>
+          <a class="rule-anchor" href="#design-02" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">اختبر العربي على عرض 360px بحجم 16px و line-height 1.5 على الأقل، قبل أي تصغير للخط.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> أغلب الزيارات من الموبايل، والخط الصغير مع ارتفاع سطر ضيق بيخلي القراءة تعب.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>:root {
+  font-size: 16px;
+}
+
+body {
+  font-family: "IBM Plex Sans Arabic", system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+@media (max-width: 360px) {
+  body { line-height: 1.6; }
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-design">تصميم</span>
+          <span class="rule-src">ملاحظة تصميم (مش من كورسات الزيرو) · — · MDN — line-height <a class="src-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/line-height" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="design-03" data-tag="تصميم" data-sec="design">
+        <div class="rule-head">
+          <span class="rule-num">03</span>
+          <h4 class="rule-title">تباين النص حسب WCAG AA</h4>
+          <a class="rule-anchor" href="#design-03" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">النص العادي محتاج تباين 4.5:1 على الأقل مع خلفيته، والنص الكبير 3:1.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> التباين الضعيف بيخلي النص مش مقروء في الشمس وعلى شاشات رخيصة، ومش مجرد ذوق.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>:root {
+  --bg: #0b0d0e;
+  --text: #e9e6df;   /* تباين عالي على الخلفية */
+  --muted: #94a1a9;  /* للنص الثانوي، راجعه قبل الاستخدام */
+}
+
+.note {
+  color: var(--muted);
+  font-size: 14px;
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-design">تصميم</span>
+          <span class="rule-src">ملاحظة تصميم (مش من كورسات الزيرو) · — · W3C — WCAG 2.2 · Contrast (Minimum) 1.4.3 <a class="src-link" href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="design-04" data-tag="تصميم" data-sec="design">
+        <div class="rule-head">
+          <span class="rule-num">04</span>
+          <h4 class="rule-title">أحجام لمس مناسبة</h4>
+          <a class="rule-anchor" href="#design-04" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">خلي أي زر أو رابط مساحة لمسه 24×24 CSS pixel على الأقل، والأفضل 44×44.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> الأصابع مش مؤشر ماوس، والهدف الصغير بيخلي المستخدم يضرب في العنصر اللي جنبه.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>.icon-button {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-design">تصميم</span>
+          <span class="rule-src">ملاحظة تصميم (مش من كورسات الزيرو) · — · W3C — WCAG 2.2 · Target Size (Minimum) 2.5.8 <a class="src-link" href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      <article class="rule" id="design-05" data-tag="تصميم" data-sec="design">
+        <div class="rule-head">
+          <span class="rule-num">05</span>
+          <h4 class="rule-title">احترام prefers-reduced-motion</h4>
+          <a class="rule-anchor" href="#design-05" aria-label="رابط مباشر للقاعدة">#</a>
+        </div>
+        <p class="rule-body">لو المستخدم طالب تقليل الحركة في نظامه، وقّف الأنيميشن والانتقالات أو خليها بسيطة.</p>
+        <p class="rule-why"><span class="why-label">ليه؟</span> الحركة الكتير بتضايق ناس كتير، والاحترام ده سطر CSS واحد.</p>
+        <div class="code">
+          <div class="code-bar">
+            <span class="code-lang">css</span>
+            <button class="code-copy" type="button">نسخ</button>
+          </div>
+          <pre dir="ltr"><code>.card {
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}</code></pre>
+        </div>
+        <div class="rule-foot">
+          <span class="tag t-design">تصميم</span>
+          <span class="rule-src">ملاحظة تصميم (مش من كورسات الزيرو) · — · MDN — prefers-reduced-motion <a class="src-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion" target="_blank" rel="noopener" aria-label="صفحة الدرس على elzero.org">↗</a></span>
+        </div>
+      </article>
+      </section>
     </section>
     <div class="empty" id="empty">مفيش قاعدة مطابقة لـ <b id="empty-term"></b>. جرّب كلمة تانية أو شيل الفلتر.</div>
   </main>
@@ -6619,7 +8395,7 @@ p {
   var empty = document.getElementById('empty');
   var emptyTerm = document.getElementById('empty-term');
   var visibleCount = document.getElementById('visible-count');
-  var total = 222;
+  var total = 285;
   var activeTag = 'all';
 
   function normalize(text) {
