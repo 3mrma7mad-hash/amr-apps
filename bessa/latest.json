@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.28",
+  "version": "2026.12.30.29",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "fdf833c50eed4b8e5167055b4719c0ec80b52485126b861d408f0ee93e618c1e",
-  "notes": "الموديل بقى gemini-3.5-flash-lite الأول (بديل 2.5-flash اللي اتشال للحسابات الجديدة)، وبعده أحدث موديلات flash المتاحة لحسابك. أي موديل المزوّد يقول إنه اتشال بيتسجّل وبيتخطى لوحده. أخطاء الموديل بقت تظهر بكود المزوّد ورسالته مش «اتأكد من النت»، ولو الشبكة فشلت البوت بيعيد المحاولة مرة، والمهلة بقت 45 ثانية. أمر جديد bessa key ask يوريك الخطأ الحقيقي، وbessa key test بيجرب لحد ٣ موديلات ويطبع سبب الرفض.",
-  "sig": "4XcQsZld0cdf+piXQg5cTAIgrf6oMbbKMdxIzdNG1FaE4IlQ1aRLeJ0HcqMB92iay0uVJyuwtDZxo1pOUEWkCw=="
+  "sha256": "078d5d144a125ff05ec0e115ab022504e0c28cafd7304c204e4d787b528be5be",
+  "notes": "المزوّد لما يبقى مشغول (429/500/502/503/504) البوت بيعيد المحاولة مرة على نفس الموديل، وبعدها بينقل للموديل اللي بعده، ومابيقولش إن المشكلة عندك. لو كل الموديلات مشغولة بيقول إن المزوّد نفسه مشغول ويطلب تجربة بعد دقيقة. 400/401/403 لسه وقفات صريحة.",
+  "sig": "zSISIBQ0cOAteF62L21//laAXi981IwReu+lsoqGYZHiz9QDuhZZ2HE39Fv9hw6+Y9fHTzOUAHxtrZhyjcjEAQ=="
 }
