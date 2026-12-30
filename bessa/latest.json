@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.26",
+  "version": "2026.12.30.27",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "62a6c8b6c269d5068d096f62f72810545e6851c07c95d6ba08f118453a33ebfe",
-  "notes": "إصلاح الموديل: البوت وbessa key test بيجيبوا قائمة الموديلات المتاحة للمفتاح ويختاروا واحد شغال بدل رقم موديل مثبّت في الكود",
-  "sig": "xNQ7jKA8NKi2Sc9wORHxPeMITxpd7oUnFev4iqdZVAKHxj4pMDju18J7UVGJ5ZdOWb3bmK4eND97mQTUhq4ABw=="
+  "sha256": "09f1788899d08f260e59206efe7f0a1fe70133070ce73a83c3db21b20c7661d2",
+  "notes": "اختيار الموديل بقى مظبوط: بيستبعد preview/tts/computer-use/gemma/embedding/image/veo/imagen، ويرتّب flash-latest ثم 2.5-flash ثم flash-lite-latest ثم pro-latest، ولو موديل رجّع 429 يجرب اللي بعده ويحفظ اللي اشتغل. أمر جديد .موديل يطبع الموديل الحالي ويثبّت واحد بيدك",
+  "sig": "+wmFn7wAlbcDhraTo+ntRioySExXVzs8Wi5LDVa1XXw2yEjpZ2kBcp6gSWzqy6PLIBErzR40Kh0DBZAOHBWkAQ=="
 }
