@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.23",
+  "version": "2026.12.30.24",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "7d1165655a58f1307f0c680f834db8148b0031f8736bb2374358b9a50b311279",
-  "notes": "إصلاح مهم: البوت بقى يعرف المالك حتى لو رسالته جاية بـLID أو senderLid — بيقرا كل هويات الرسالة ويحوّل الـLID لرقمه الحقيقي",
-  "sig": "L5+nrkjgjOmnZwO1tQlVUMVmnCIGQRi3ybxBqTBpiqKX+XQRdGtyYey1acRGZDU3YzfvgoQu9h8QcuAr0Ae+AA=="
+  "sha256": "9fe2194aa4d156ffa1d18ec86c066724dcdb3f4a06fb62be435fe1cdcd703658",
+  "notes": "المهام: البوت بقى ياخد مهمة من المالك وينفّذها (Gemini + أدوات على الموبايل)، مع bessa key لحفظ المفتاح على الجهاز، ومراجعة شاملة للبوت",
+  "sig": "b0PCcmBlr52d45Iy0eFt0CWDp2kiGVcV59aWgzh0snuqI2uTVPAT4NSBGOOwjtLEDefH5zyuM/Cm9YOjjSXBBA=="
 }
