@@ -1,6 +1,6 @@
 {
-  "version": "2026.12.30.12",
-  "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "41a7b15f6c27a8e10ca33794e3ad58ac74e81507c3f34118c4b24b77a7a61a59",
-  "notes": "حظر طلبات الربط (rate-overlimit): البوت بيوقف المحاولات ويكتب علامة، وbessa status يقول محتاج استراحة ربط"
+ "version": "2026.12.30.13",
+ "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
+ "sha256": "6e41eae4fe801bba929b3990857382ae3b60911359966573691d6c755ecffadd",
+ "notes": "روح وإيموجي: تفاعل 👍 على الأمر، «بيكتب…» قبل الرد، إيموجي مناسب لكل تأكيد ونجاح، أوامر مرتبة بإيموجي، ورسائل الأخطاء الحرجة من غير إيموجي"
 }
