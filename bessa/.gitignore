@@ -1,0 +1,11 @@
+# ممنوع أي مفتاح توقيع يدخل الريبو العام أو الزيب
+keys/
+*.pem
+update-key.pem
+
+# حاجات التشغيل
+node_modules/
+.session/
+.backup/
+bessa.log
+.env
