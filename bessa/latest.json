@@ -1,7 +1,7 @@
 {
-  "version": "2026.12.30.39",
+  "version": "2026.12.30.40",
   "zip": "https://3mrma7mad-hash.github.io/amr-apps/bessa/bessa-update.zip",
-  "sha256": "f3bdf85c3e72521eb815dee036b0a4e39f7ee5ce54d18dc12bbe8e8f4df3d798",
-  "notes": "المهام بقت بتشتغل على موديل قوي بيفهم الأدوات: موديلات lite اتشالت من مسار المهام خالص (كانت بتقول مفيش أدوات وهي مش شايفاها)، والترتيب بقى gemini-3.8-flash ثم 3.6 ثم 3.5 ثم flash-latest. وبرومبت المهمة بقى فيه قائمة الأدوات الأول وسطر صريح إنها موجودة فعلًا وممنوع يقول مفيش أدوات. ولو مفيش موديل بيدعم الأدوات متاح، المهمة تقول كده صريح بدل ما تخترع سبب. الدردشة لسه على الموديل السريع.",
-  "sig": "UPu+4wz8mbPlZFbTToSG1fnYoq2mOkm9Yc5x6nMKLTbLEspaHKvMZK4uP1WAEkCl2qD2diz9qcOkdmAZUXQpAg=="
+  "sha256": "57882126261e5f28a192a1391051995df3b122336b64724e65f9dd287c7cef4e",
+  "notes": "الصور بقت توصل صور: لو المهمة عملت صورة (jpg أو png أو webp أو gif أو heic) بتتبعت كصورة وبتظهر على طول في الشات مش كملف، وكل صورة في رسالة لوحدها. ولو إرسالها كصورة فشل لأي سبب بترجع تتبعت كملف تلقائي عشان متضيعش. باقي الملفات زي ما هي، والحدود زي ما هي: 30 ميجا للملف و50 ميجا للمهمة.",
+  "sig": "79z7YI7aqM5pVGEDkxHI2UBPfRTY65AwyVlENIwAGth2/evjXzC5fvgP+P5I9n+ptjkGzgQ+M3lqulFBFseqDw=="
 }
